@@ -1,144 +1,116 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Seyas Creatives is a creative and digital agency building memorable brands, content and digital experiences.">
-  <meta name="theme-color" content="#171717">
-  <title>Seyas Creatives — Make Your Brand Impossible to Ignore</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-    :root{--ink:#171717;--paper:#f5f3ed;--lime:#d8ff3e;--coral:#ff6347;--violet:#b77bff;--muted:#77766f;--line:rgba(23,23,23,.16);--display:'Space Grotesk',sans-serif;--body:'DM Sans',sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.display{font-family:var(--display);letter-spacing:-.075em;line-height:.91;font-weight:700}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.logo{font-family:var(--display);font-size:22px;line-height:.9;font-weight:700;letter-spacing:-1.4px}.logo span{display:block;font:700 8px var(--body);letter-spacing:.2em;margin-top:5px}.navlinks{display:flex;gap:30px;align-items:center;font-size:12px;font-weight:700}.navlinks a:hover{opacity:.55}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 19px;background:var(--ink);color:white;border-radius:3px;font-size:12px;font-weight:800;transition:.2s}.nav-cta:hover,.btn:hover{transform:translateY(-3px);background:#333}.menu{display:none;background:none;border:0;font-size:25px}.hero{padding:88px 0 78px;position:relative;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.hero h1{font-size:clamp(62px,9.3vw,128px);margin:22px 0 24px;max-width:850px}.hero h1 .outline{-webkit-text-stroke:1.5px var(--ink);color:transparent}.hero h1 .highlight{position:relative;display:inline-block;z-index:0}.hero h1 .highlight:after{content:"";position:absolute;left:-4px;right:-8px;bottom:5px;height:27%;background:var(--lime);z-index:-1;transform:rotate(-2deg)}.hero-copy{max-width:390px;font-size:15px;line-height:1.7;color:#55554f;margin-bottom:27px}.hero-art{height:430px;position:relative;display:grid;place-items:center}.sun{width:280px;height:280px;border-radius:50%;background:var(--coral);position:absolute;right:8%;top:10%;box-shadow:22px 20px 0 var(--violet);}.starburst{position:absolute;font-size:120px;color:var(--lime);font-family:var(--display);right:2%;bottom:8%;transform:rotate(15deg);text-shadow:2px 2px 0 var(--ink)}.art-card{position:relative;background:var(--ink);color:white;padding:24px;width:250px;transform:rotate(-8deg);box-shadow:12px 14px 0 rgba(0,0,0,.12);z-index:2}.art-card .tiny{font-size:9px;letter-spacing:.2em;color:var(--lime)}.art-card strong{display:block;font:700 43px/.88 var(--display);letter-spacing:-3px;margin:25px 0}.art-card small{font-size:10px;color:#c9c9c9}.ticker{background:var(--lime);overflow:hidden;white-space:nowrap;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0;font:700 15px var(--display);letter-spacing:.04em}.ticker span{display:inline-block;margin:0 22px}.ticker b{color:var(--coral);font-size:20px}.section{padding:105px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}.section h2{font:700 clamp(42px,6vw,76px)/.96 var(--display);letter-spacing:-.07em;margin:15px 0 0}.section-intro{max-width:330px;color:#62615b;line-height:1.7;font-size:14px}.services{background:var(--ink);color:white}.services .section-intro{color:#b6b5af}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #454545;border-left:1px solid #454545}.service{min-height:220px;padding:25px;border-right:1px solid #454545;border-bottom:1px solid #454545;transition:.25s}.service:hover{background:#252525;transform:translateY(-3px)}.service .num{font-size:11px;color:var(--lime)}.service h3{font:600 25px var(--display);letter-spacing:-1px;margin:45px 0 10px}.service p{font-size:12px;line-height:1.65;color:#aaa;margin:0;max-width:270px}.service .arrow{float:right;color:var(--lime);font-size:20px}.work-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.project{min-height:360px;position:relative;overflow:hidden;padding:25px;display:flex;align-items:end}.project:nth-child(1){background:var(--violet);min-height:470px}.project:nth-child(2){background:var(--coral)}.project:nth-child(3){background:#d9e7cf;grid-column:1/3;min-height:280px}.project-art{position:absolute;inset:0;display:grid;place-items:center}.project-art .shape{width:210px;height:210px;border-radius:50%;background:var(--lime);box-shadow:30px 20px 0 var(--ink);transform:rotate(-15deg)}.project:nth-child(2) .shape{width:180px;height:230px;border-radius:48% 48% 8px 8px;background:var(--ink);box-shadow:22px 17px 0 var(--lime)}.project:nth-child(3) .shape{width:75%;height:130px;border-radius:4px;background:var(--coral);box-shadow:18px 15px 0 var(--violet);transform:rotate(3deg)}.project-label{position:relative;z-index:2;background:var(--paper);padding:13px 16px;max-width:260px}.project-label small{font-size:9px;letter-spacing:.13em;text-transform:uppercase}.project-label h3{font:700 22px var(--display);margin:5px 0 0;letter-spacing:-1px}.note{font-size:11px;color:#666;margin-top:18px}.about{background:#e9e7df}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.about-visual{min-height:390px;background:var(--violet);position:relative;display:grid;place-items:center;overflow:hidden}.about-visual:before{content:"";width:240px;height:240px;border:35px solid var(--lime);border-radius:50%;position:absolute}.about-visual strong{font:700 58px/.85 var(--display);letter-spacing:-5px;text-align:center;z-index:1;transform:rotate(-8deg)}.about-copy p{font-size:15px;line-height:1.8;color:#5e5d57}.values{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.values span{border:1px solid var(--line);padding:9px 12px;border-radius:30px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{border-top:2px solid var(--ink);padding-top:17px}.step b{font-size:11px;color:#888}.step h3{font:600 22px var(--display);margin:35px 0 8px}.step p{font-size:12px;line-height:1.7;color:#666}.contact{background:var(--coral);padding:95px 0}.contact-grid{display:grid;grid-template-columns:1fr .7fr;gap:50px;align-items:end}.contact h2{font:700 clamp(52px,8vw,100px)/.9 var(--display);letter-spacing:-.08em;margin:18px 0 20px}.contact p{max-width:420px;line-height:1.7;font-size:14px}.contact-panel{background:var(--paper);padding:26px}.contact-panel label{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:15px 0 7px}.contact-panel input,.contact-panel textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:11px 0;font:14px var(--body);outline:none}.contact-panel textarea{min-height:70px;resize:vertical}.contact-panel button{margin-top:20px;border:0;cursor:pointer;width:100%}.form-note{font-size:10px;color:#777;margin-top:10px;line-height:1.5}.footer{background:var(--ink);color:white;padding:32px 0}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer .logo span{color:#aaa}.footer p,.footer a{font-size:10px;color:#aaa}.footer-links{display:flex;gap:18px}.footer a:hover{color:var(--lime)}
-    @media(max-width:800px){.navlinks{display:none;position:absolute;top:81px;left:0;right:0;background:var(--paper);padding:22px 24px;z-index:9;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{padding:65px 0 50px}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero-art{height:330px;max-width:480px;width:100%;margin:auto}.sun{width:220px;height:220px}.art-card{width:210px}.art-card strong{font-size:36px}.section{padding:75px 0}.section-head{display:block}.section-intro{margin-top:20px}.service-grid{grid-template-columns:repeat(2,1fr)}.work-grid{grid-template-columns:1fr}.project:nth-child(3){grid-column:auto}.project,.project:nth-child(1){min-height:330px}.steps{grid-template-columns:repeat(2,1fr);row-gap:35px}.about-grid{gap:35px}.contact{padding:70px 0}.footer-row{align-items:flex-start;flex-direction:column}}
-    @media(max-width:480px){.wrap{width:min(100% - 34px,1180px)}.hero h1{font-size:clamp(57px,17vw,82px)}.hero-art{height:285px}.sun{width:185px;height:185px}.starburst{font-size:85px}.art-card{width:185px;padding:18px}.art-card strong{font-size:32px;margin:20px 0}.service-grid{grid-template-columns:1fr}.service{min-height:180px}.service h3{margin-top:28px}.project,.project:nth-child(1){min-height:285px}.steps{grid-template-columns:1fr 1fr}.step h3{font-size:19px}.footer-links{flex-wrap:wrap}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-  </style>
-</head>
-<body>
-  <header class="wrap">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="logo" href="#home">SEYAS<span>CREATIVES®</span></a>
-      <div class="navlinks" id="navlinks">
-        <a href="#about">About</a><a href="#services">Services</a><a href="#work">Our work</a><a href="#process">Our process</a><a href="#contact">Contact</a>
-      </div>
-      <a class="nav-cta" href="#contact">LET'S TALK <span>↗</span></a>
-      <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    </nav>
-  </header>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Branding, Creative Production &amp; Digital Marketing | SEYAS</title><meta name="description" content="We build identities, shoot campaigns and design websites that bring the character of your business into every customer interaction."><link rel="canonical" href="https://seyascreatives.com/"><link rel="icon" href="favicon.svg"><meta property="og:title" content="Branding, Creative Production &amp; Digital Marketing | SEYAS"><meta property="og:description" content="We build identities, shoot campaigns and design websites that bring the character of your business into every customer interaction."><meta property="og:url" content="https://seyascreatives.com/"><meta property="og:type" content="website"><meta property="og:image" content="https://seyascreatives.com/share.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "SEYAS", "alternateName": "Seyas Creatives", "url": "https://seyascreatives.com/", "email": "services.seyas@gmail.com", "telephone": "+919605891027", "sameAs": ["https://www.facebook.com/seyasdigitalmarketing"]}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#161512;background:#faf8f3;font:17px Arial,sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button,.pill{background:none;border:1px solid #2226;padding:13px 19px;border-radius:40px;font:600 14px Arial;display:inline-block}.solid,button:hover,.pill:hover{background:#151512;color:white}a:hover{opacity:.75}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:2vw}header{padding:20px 5%;border-bottom:1px solid #2222;position:relative;z-index:1}nav{font-size:14px}.logo{font:bold 32px Arial;letter-spacing:-2.6px}.logo:after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#cf531f;box-shadow:9px 0 #b18866,18px 0 #596135;margin-left:4px}
+main{background:radial-gradient(ellipse at 82% 52%,#d4b693,transparent 46%),linear-gradient(115deg,#fffefa,#efe6da);background-size:115% 120%;animation:move 10s ease-in-out infinite alternate;overflow:hidden}@keyframes move{to{background-position:100% 100%}}
+article{display:grid;grid-template-columns:54% 46%;align-items:center;min-height:calc(100svh - 146px);padding:3vw 5% 4vw}small,label{font:12px monospace;letter-spacing:1.4px;text-transform:uppercase}i{color:#a44220;font-family:Georgia;font-weight:400}h1,h2{font-size:6.25vw;letter-spacing:-.072em;line-height:.96;margin:4vh 0;font-weight:600}p{max-width:470px;line-height:1.5;color:#514f49;margin:22px 0 28px}#stage{position:relative;text-align:center}canvas{display:block;width:120%;margin:-8% -10% -6%;touch-action:pan-y;cursor:grab;position:relative}.row{position:relative;gap:6px;justify-content:center}button{padding:10px 14px;font-size:12px}output{position:relative;background:#faf8f3;font-size:14px}aside{overflow:hidden;background:#161512;color:#fff;white-space:nowrap;padding:18px 0}aside span{display:inline-block;animation:run 32s linear infinite}b{color:#dc6634;margin:0 32px}@keyframes run{to{transform:translateX(-100%)}}
+section,footer{padding:7vw 6%;border-bottom:1px solid #2223}h2{font-size:5vw}.card:only-child{display:grid;grid-template-columns:1fr 1fr;align-items:center}.card small{grid-column:1/-1}.card{padding:3vw;background:#e7dbca;border-radius:18px}.card+div{background:#262821;color:white}.card+div p,footer p{color:#dedbd4}h3{font-size:2em;letter-spacing:-.05em}details{padding:22px 0;border-top:1px solid #2224}summary{cursor:pointer;font-size:1.6em;letter-spacing:-.04em}footer{background:#141412;color:white;flex-wrap:wrap}footer a{display:block;margin:16px 0}#about{background:#ebe2d5}.stop *,.stop main{animation-play-state:paused!important}
+@media(max-width:800px){article,.card:only-child{grid-template-columns:1fr}article{padding:42px 6% 30px}h1{font-size:11.1vw;margin:22px 0}h2{font-size:9vw}nav a:not(.pill){display:none}canvas{width:100%;margin:0 auto -4%}header{padding:14px 6%}p{font-size:16px;margin:16px 0 22px}.card{padding:24px}.pill{padding:12px 15px}small{font-size:10px}section,footer{padding:44px 6%}}
 
-  <main>
-    <section class="hero wrap" id="home">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Independent creative & digital agency</div>
-          <h1 class="display">MAKE YOUR<br><span class="outline">BRAND</span><br><span class="highlight">UNMISSABLE.</span></h1>
-          <p class="hero-copy">Big ideas deserve bold execution. We bring strategy, creativity and digital thinking together to help brands show up, stand out and move forward.</p>
-          <a class="btn" href="#contact">LET'S MAKE IT HAPPEN <span>↗</span></a>
-        </div>
-        <div class="hero-art" aria-label="Abstract colourful creative artwork">
-          <div class="sun"></div><div class="starburst">✳</div>
-          <div class="art-card"><div class="tiny">IDEAS INTO IMPACT / 01</div><strong>THINK<br>LOUDER.</strong><small>Strategy meets imagination.</small></div>
-        </div>
-      </div>
-    </section>
+[hidden]{display:none!important}header{background:#faf8f3}nav a:hover,.more:hover{color:#b44218}
+#stage{width:92%;margin:auto;perspective:1100px}
+.frame{aspect-ratio:1;position:relative;transform:rotate(3deg);transition:transform .35s}
+.frame:before{content:'';position:absolute;inset:1%;background:#1c1c18;transform:rotate(-9deg);border-radius:16px}
+.slide{position:absolute;inset:0;overflow:hidden;border-radius:16px;animation:unfold .65s both;box-shadow:0 18px 45px #39190326}
+@keyframes unfold{from{clip-path:inset(100% 0 0 0);transform:rotate(-6deg)}to{clip-path:inset(0)}}
+img{width:100%;display:block}img.zoom{animation:zoom 7s ease-in-out alternate infinite}@keyframes zoom{to{transform:scale(1.12)}}
+.brass{background:#e0c9aa}.brass canvas{width:100%;margin:3% 0}
+.poster{display:grid;place-content:center;aspect-ratio:1;background:#171716;color:#faf2df;font:bold 8vw/.78 Arial;letter-spacing:-.09em;text-align:center;overflow:hidden}
+.poster u{text-decoration:none;animation:shift 3s ease-in-out infinite alternate}.poster u:nth-child(2){color:#fa692c;animation-direction:alternate-reverse}@keyframes shift{from{transform:translateX(-10%)}to{transform:translateX(10%)}}
+.row{margin-top:36px;justify-content:space-between}.row small{letter-spacing:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.pair>div{min-width:0}.pair img,.pair .poster{border-radius:16px}
+.tile{overflow:hidden;border-radius:16px}.tile img{transition:transform .7s}.tile:hover img{transform:scale(1.06)}
+h3{margin:22px 0 12px;letter-spacing:-.05em}section p{max-width:620px}section:nth-of-type(even){background:#efe7da}
+.line{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #18181855;font-size:clamp(24px,3.5vw,60px);padding:24px 0;letter-spacing:-.055em;transition:.35s}
+.line:hover{padding-left:2vw;color:#a44220}.line span{font-size:.65em}
+section h1{max-width:1100px}.lead{font-size:clamp(21px,2vw,34px);letter-spacing:-.035em;max-width:790px}
+.enter{animation:enter .75s both}@keyframes enter{from{opacity:0;transform:translateY(35px)}}
+.stop *{animation:none!important;transition:none!important}
+#menu{display:none}footer a{overflow-wrap:anywhere}
+@media(max-width:800px){.pair{grid-template-columns:1fr;gap:30px}#stage{margin-top:48px;width:94%}.poster{font-size:17vw}#menu{display:block}nav{margin-left:auto}nav.open a:not(.pill){display:block;padding:12px 0}nav.open{position:absolute;top:100%;left:0;right:0;padding:20px;background:#fff;display:block}h3{font-size:28px}.row button{padding:9px}.row small{font-size:10px}}
+.brass{background:radial-gradient(circle at 38% 33%,#e9f6ac,#acc883 64%,#748a4a)}.frame .slide img{object-fit:cover;height:100%}.denim img{transition:transform .7s}.denim:hover img{transform:scale(1.07)}:root{--ink:#171612;--paper:#f8f5ee;--red:#b23e16}
+body,header{background:var(--paper)}header{padding:17px 5%;border-color:#21180730}
+.logo{font-weight:1000;letter-spacing:-.085em;font-size:34px}
+.pill{padding:15px 23px}.arr{height:.85em;width:.85em;margin-left:.45em;display:inline;vertical-align:baseline}
+main{background:linear-gradient(110deg,#faf8f2 20%,#efe6d8 72%,#f8f5ee);background-size:145%;animation:move 7s ease-in-out infinite alternate}
+article{padding:3.8vw 5%;grid-template-columns:55% 45%;min-height:calc(95svh - 120px)}
+article h1{font-size:6.35vw;line-height:.94;letter-spacing:-.078em;margin:2.4vw 0}
+article h1 i{font-size:1.12em;letter-spacing:-.067em}
+article p{font-size:clamp(16px,1.3vw,22px);max-width:26em}
+article small{font-size:11px;letter-spacing:1px}
+article>div:first-child>small:before{content:'';display:inline-block;background:#dc511d;border-radius:50%;width:9px;height:9px;margin-right:10px}
+#stage{width:97%;margin:0 0 0 auto}
+.frame{transform:none}.frame:before{display:none}.slide{border-radius:5px;box-shadow:none}.row{margin-top:15px}
+#caption{display:flex;align-items:center;gap:10px}.row button{min-height:38px;min-width:38px;padding:9px}.row button svg{margin:0}
+.row div{display:flex;gap:5px}
+aside{display:flex;white-space:nowrap;font-size:19px;letter-spacing:-.02em}aside span{flex-shrink:0}aside b{font-size:0}aside b:after{content:'✳';font-size:19px}
+section{padding:6vw 5%}.intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 3vw}.intro h2{margin:20px 0 0}
+.showcase{display:grid;grid-template-columns:1.2fr 1fr;gap:3vw 2vw;align-items:start}.showcase a{display:block}.showcase a:nth-child(2),.showcase a:nth-child(4){transform:translateY(3vw)}
+.showcase a:hover{opacity:1}.showcase img{aspect-ratio:1.2;object-fit:cover;transition:transform .8s}.showcase a:hover img{transform:scale(1.06)}.showcase div{overflow:hidden;border-radius:5px}.showcase h3{margin:17px 0 6px;font-size:clamp(22px,2.3vw,42px)}.showcase small{letter-spacing:0;font-size:13px;text-transform:none}
+#page-home .offer{background:#1b1916;color:white;display:grid;grid-template-columns:40% 60%;padding:7vw 5%}.offer .line{border-color:#aaa6;font-size:2.6vw}.offer i{color:#eb865a}.offer .line:hover{color:#e58152}.offer h2{margin:12px 0}
+.how{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}
+.visual{overflow:hidden;border-radius:4px;background:#222;display:block;width:100%}.visual g{transform-origin:250px 250px;animation:turn 36s infinite linear}@keyframes turn{to{transform:rotate(360deg)}}
+.service{display:grid;grid-template-columns:1.5fr 1fr;gap:6vw;align-items:center}.service h1{font-size:5.7vw}.service .lead{font-size:clamp(19px,1.6vw,30px)}
+form{background:#ebe3d6;padding:clamp(20px,3vw,55px);border-radius:10px}form label{display:block;margin:16px 0;font-size:12px}input,select,textarea{display:block;width:100%;margin-top:8px;padding:14px;border:1px solid #2116;border-radius:5px;font:16px Arial;color:#151512;background:#fffdfa}textarea{min-height:110px}form p{font-size:14px}form button{margin-bottom:6px}
+.choose{display:flex;align-items:center;justify-content:center;padding:7px;background:#282621;color:white;gap:5px}.choose button{border:0;font-size:12px;padding:7px 15px}.choose button[aria-pressed=true]{background:#f7eee2;color:#171612}
+body[data-look="1"] header,body[data-look="1"] main{background:#111;color:white;border-color:#fff3}
+body[data-look="1"] .solid:is(header *,main *){background:#f8f5ee;color:#111}
+body[data-look="1"] article{position:relative;min-height:clamp(650px,53vw,980px);isolation:isolate}
+body[data-look="1"] article>div:first-child{z-index:2;pointer-events:none}body[data-look="1"] article a{pointer-events:auto}
+body[data-look="1"] #stage{position:absolute;inset:0 0 0 auto;width:64%;height:100%}
+body[data-look="1"] .frame{height:100%;width:100%;aspect-ratio:auto;mask-image:linear-gradient(90deg,transparent,#000 47%)}
+body[data-look="1"] .slide{border-radius:0}
+body[data-look="1"] .row{background:#111d;padding:9px 14px;border-radius:44px;position:absolute;bottom:24px;right:5%;gap:18px}
+body[data-look="1"] article p{color:#f8eee5;text-shadow:0 1px 3px #000}body[data-look="1"] article i{color:#f4be8d}
+body[data-look="1"] :is(header,main) :is(button,.pill){border-color:#fff8}
+body[data-look="1"] .brass canvas{height:100%;object-fit:contain;margin:0}body[data-look="1"] aside{background:#e8d7ba;color:#151411}
+body[data-look="2"] main{background:#eee8da}
+body[data-look="2"] article{grid-template-columns:42% 52%;gap:6%;padding:5vw 9%}
+body[data-look="2"] #stage{grid-area:1/1;width:100%}
+body[data-look="2"] article h1{font:normal 5.95vw/.97 Georgia,serif;letter-spacing:-.065em}
+body[data-look="2"] .frame{background:white;padding:12px;box-shadow:0 16px 34px #44220822}
+body[data-look="2"] .slide{inset:12px;border-radius:0}
+body[data-look="2"] aside{background:#fff;color:#171612}
+@media(max-width:800px){
+article,body[data-look] article{display:flex;flex-direction:column;align-items:stretch;padding:34px 5%;gap:32px;min-height:auto}article h1,body[data-look="2"] article h1{font-size:11.1vw;margin:22px 0}article small{font-size:10px}
+body[data-look] #stage{width:100%;position:relative}body[data-look="1"] .frame{mask-image:none;height:auto;aspect-ratio:1}body[data-look="1"] .row{position:relative;right:auto;bottom:auto;padding:0}
+section,.offer{padding:48px 5%}.intro{align-items:start;flex-direction:column;margin-bottom:24px}.showcase{grid-template-columns:1fr;gap:30px}.showcase a:nth-child(n){transform:none}#page-home .offer,.how,.service{grid-template-columns:1fr;gap:24px}.service h1{font-size:10vw}.offer .line{font-size:6vw}.choose button{font-size:11px;padding:7px 8px}body[data-look="1"] nav.open{background:#111}.pill{padding:13px 16px}.row button{padding:7px}.pair>*{min-width:0}.poster{font-size:16vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.how{display:block}.how>div{max-width:930px}.how p{font-size:1.2em}.brief{padding:clamp(25px,4vw,66px);background:#eae0d0;border-radius:8px}.brief .lead{font-family:Georgia,serif;font-size:clamp(23px,2.2vw,38px);line-height:1.25}.brief a{font-size:15px}.frame{perspective:none}.slide{animation:fade .65s both}@keyframes fade{from{opacity:0}to{opacity:1}}aside span{animation-duration:60s}body[data-look="1"] .poster{height:100%;aspect-ratio:auto}body[data-look="1"] .slide .poster{padding-left:18%}.visual g{animation:none}</style><body data-look="1"><header><a class=logo href=index.html>SEYAS</a><nav><a href=work.html>Work</a><a href=services.html>Services</a><a href=studio.html>Studio</a><a class="pill solid" href=contact.html>Let’s talk <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></a></nav><button id=menu aria-expanded=false>Menu</button></header><div data-page id="page-home"><main><article><div><small>Independent brand & digital studio</small>
+<h1>You’ve built<br>the business.<br>Now let’s build<br><i>the brand.</i></h1>
+<p>We build identities, shoot campaigns and design websites that bring the character of your business into every customer interaction.</p>
+<a class="pill solid" href=contact.html>Start a conversation <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></a> &nbsp; <a class=pill href=work.html>Our work <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></a></div>
+<div id=stage><div class=frame><div class=slide><img class=zoom src="fold.webp" alt="FOLD coffee packaging study"></div><div class="slide brass" hidden><canvas width=960 height=900 aria-label="Drag to rotate the WAG treat tin"></canvas></div><div class=slide hidden><img class=zoom src="weft.webp" alt="WEFT denim concept"></div><div class=slide hidden><div class="poster"><u>SAY</u><u>YES</u><u>SEYAS</u></div></div></div><div class=row><a id=caption href=fold.html style="font:12px monospace">01 / FOLD</a><div><button id=prev aria-label="Previous artwork"><svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(180deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></button> <button id=pause>Pause</button> <button id=next aria-label="Next artwork"><svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(0deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div></div></div></article></main><aside><span>Brand strategy<b>✳</b>Visual identity<b>✳</b>Creative production<b>✳</b>Web design<b>✳</b>Social media<b>✳</b>Organic SEO<b>✳</b></span></aside><section><div class=intro><div><small>01 / Independent concepts · AI-assisted imagery</small><h2>Inside the <i>studio.</i></h2></div><a class=pill href=work.html>All work <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></a></div><div class=showcase><a href=fold.html><div><img src="p0.webp" alt="Orange coffee cups in sunlight" loading=lazy></div><h3>FOLD Coffee <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></h3><small>Packaging & takeaway design</small></a><a href=weft.html><div><img src="p1.webp" alt="WEFT paper hangtag on indigo denim" loading=lazy></div><h3>WEFT Denim <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></h3><small>Apparel identity & labelling</small></a><a href=wag.html><div><img src="p2.webp" alt="Golden retriever catching a biscuit" loading=lazy></div><h3>WAG <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></h3><small>Pet treats & 3D packaging</small></a><a href=say.html><div><img src="p3.webp" alt="Black shirt with Say Yes lettering" loading=lazy></div><h3>Say Yes <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></h3><small>Studio identity & motion</small></a></div></section><section class=offer><div><small>02 / Services</small><h2>What we<br><i>do.</i></h2></div><div><a class=line href=brand.html>Brand strategy & identity <span><svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></span></a><a class=line href=production.html>Creative production <span><svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></span></a><a class=line href=web.html>Web & commerce <span><svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></span></a><a class=line href=social.html>Social & campaigns <span><svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></span></a><a class=line href=search.html>SEO & paid search <span><svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></span></a></div></section><section class=how><div><small>03 / The SEYAS approach</small><h2>Why do they<br><i>come back?</i></h2><p>Ask a regular customer what they’d miss if you closed tomorrow. Their answer is often the beginning of a much stronger brand.</p><a class=pill href=studio.html>How we work <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></a></div></section></div><footer id=contact><div><small>SEYAS / Contact</small><h2>What’s next<br>for your business?</h2><a class=pill style="border-color:#fff6;width:fit-content" href=contact.html>Start a brief <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></a><a href=index.html>Home</a></div><div><a href="https://wa.me/919605891027?text=Hi%20SEYAS%2C%20I%27d%20like%20to%20discuss%20a%20project.">WhatsApp +91 96058 91027 <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></a><a href="mailto:services.seyas@gmail.com">services.seyas@gmail.com <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></a><a href="https://www.facebook.com/seyasdigitalmarketing">Facebook <svg viewBox="0 0 20 20" class="arr" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M1 10H18M10 2L18 10L10 18" stroke="currentColor" stroke-width="2" fill="none"/></svg></a></div></footer><script>const $=s=>document.querySelector(s);const menu=$('#menu'),nav=$('nav');menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));
+document.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 
-    <div class="ticker" aria-hidden="true"><span>GOOD IDEAS GROW HERE</span><b>✳</b><span>MAKE SOME NOISE</span><b>✳</b><span>CREATE. CONNECT. GROW.</span><b>✳</b><span>GOOD IDEAS GROW HERE</span><b>✳</b></div>
-
-    <section class="section services" id="services">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow" style="color:var(--lime)">What we bring to the table</div><h2>CREATIVE MINDS.<br>FULL-SERVICE MOVES.</h2></div>
-          <p class="section-intro">From the first spark to the final click, we connect the dots between great creative and smart digital execution.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service"><span class="num">01 / SOCIAL</span><span class="arrow">↗</span><h3>Social Media Marketing</h3><p>Content planning, platform management and campaigns that build real connections.</p></article>
-          <article class="service"><span class="num">02 / IDENTITY</span><span class="arrow">↗</span><h3>Branding & Graphic Design</h3><p>Distinctive identities and visual systems that make your brand recognisable.</p></article>
-          <article class="service"><span class="num">03 / DIGITAL</span><span class="arrow">↗</span><h3>Website Development</h3><p>Thoughtful, responsive websites designed to turn attention into action.</p></article>
-          <article class="service"><span class="num">04 / PERFORMANCE</span><span class="arrow">↗</span><h3>SEO & Google Ads</h3><p>Search visibility and paid campaigns built around your business goals.</p></article>
-          <article class="service"><span class="num">05 / CONTENT</span><span class="arrow">↗</span><h3>Video & Content Creation</h3><p>Scroll-stopping reels, stories and video content with a clear point of view.</p></article>
-          <article class="service"><span class="num">06 / PRODUCTION</span><span class="arrow">↗</span><h3>Photography & Videography</h3><p>Visual storytelling that gives your products, people and ideas a presence.</p></article>
-          <article class="service"><span class="num">07 / INNOVATION</span><span class="arrow">↗</span><h3>AI Creative Services</h3><p>Practical AI-assisted creative workflows that help explore new possibilities.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section wrap" id="work">
-      <div class="section-head">
-        <div><div class="eyebrow">A little imagination goes a long way</div><h2>IDEAS IN<br>THE MAKING.</h2></div>
-        <p class="section-intro">A preview of the kind of creative directions we can build. These are concept placeholders, ready to be replaced with Seyas Creatives' real projects.</p>
-      </div>
-      <div class="work-grid">
-        <article class="project"><div class="project-art"><div class="shape"></div></div><div class="project-label"><small>Concept direction / 01</small><h3>Culture in colour</h3></div></article>
-        <article class="project"><div class="project-art"><div class="shape"></div></div><div class="project-label"><small>Concept direction / 02</small><h3>Made to move</h3></div></article>
-        <article class="project"><div class="project-art"><div class="shape"></div></div><div class="project-label"><small>Concept direction / 03</small><h3>Digital, reimagined</h3></div></article>
-      </div>
-      <p class="note">Portfolio visuals are illustrative concepts, not claims of completed client work.</p>
-    </section>
-
-    <section class="section about" id="about">
-      <div class="wrap about-grid">
-        <div class="about-visual"><strong>IDEAS<br>WITH<br>ENERGY.</strong></div>
-        <div class="about-copy">
-          <div class="eyebrow">A creative partner, not just a service provider</div>
-          <h2 class="display" style="font-size:clamp(43px,5.5vw,70px);margin:17px 0">WE MAKE<br>BRANDS<br>MEAN MORE.</h2>
-          <p>Seyas Creatives is a creative and digital agency built around one belief: good work should look great, feel clear and do something meaningful for a business.</p>
-          <p>We bring together brand thinking, content, design and digital execution to help businesses communicate with confidence at every touchpoint.</p>
-          <div class="values"><span>Curiosity first</span><span>Built to connect</span><span>Made with intent</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section wrap" id="process">
-      <div class="section-head"><div><div class="eyebrow">Clear thinking. Good collaboration.</div><h2>FROM FIRST HELLO<br>TO BIGGER THINGS.</h2></div><p class="section-intro">A simple, collaborative process keeps the work focused and everyone moving in the same direction.</p></div>
-      <div class="steps">
-        <article class="step"><b>01 / DISCOVER</b><h3>We listen.</h3><p>Understand your business, audience, goals and what success should look like.</p></article>
-        <article class="step"><b>02 / STRATEGISE</b><h3>We plan.</h3><p>Shape the right direction, priorities, creative approach and deliverables.</p></article>
-        <article class="step"><b>03 / CREATE</b><h3>We make.</h3><p>Bring the plan to life through thoughtful design, content and execution.</p></article>
-        <article class="step"><b>04 / IMPROVE</b><h3>We grow.</h3><p>Review what is working, learn from the response and find the next opportunity.</p></article>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="wrap contact-grid">
-        <div><div class="eyebrow">Have a good one? Let's make it happen.</div><h2>LET'S MAKE<br>THINGS<br>HAPPEN.</h2><p>Have a project in mind, a business to grow or simply an idea you want to explore? Tell us a little about it.</p></div>
-        <form class="contact-panel" id="contactForm">
-          <div class="eyebrow">Start a conversation</div>
-          <label for="name">Your name</label><input id="name" name="name" placeholder="Name" required>
-          <label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@company.com" required>
-          <label for="message">What are you looking to create?</label><textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
-          <button class="btn" type="submit">PREPARE ENQUIRY <span>↗</span></button>
-          <div class="form-note" id="formNote">This demo form will prepare an email draft. Add your official agency email before publishing.</div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-row">
-      <a class="logo" href="#home">SEYAS<span>CREATIVES®</span></a>
-      <p>© <span id="year"></span> Seyas Creatives. Made with intent.</p>
-      <div class="footer-links"><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
-    </div>
-  </footer>
-  <script>
-    const menu=document.getElementById('menu'), links=document.getElementById('navlinks');
-    menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
-    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
-    document.getElementById('year').textContent=new Date().getFullYear();
-    document.getElementById('contactForm').addEventListener('submit',e=>{
-      e.preventDefault();
-      const name=document.getElementById('name').value.trim(), email=document.getElementById('email').value.trim(), message=document.getElementById('message').value.trim();
-      const subject=encodeURIComponent('Project enquiry — Seyas Creatives');
-      const body=encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nProject details:\n${message}`);
-      // Replace the placeholder below with the agency's confirmed email before launch.
-      const agencyEmail='ADD-YOUR-EMAIL-HERE';
-      if(agencyEmail==='ADD-YOUR-EMAIL-HERE'){
-        document.getElementById('formNote').textContent='Thanks! The form is ready. Add your official agency email in the website code to enable email enquiries.';
-        return;
-      }
-      window.location.href=`mailto:${agencyEmail}?subject=${subject}&body=${body}`;
-    });
-  </script>
-</body>
-</html>
+if($('form'))$('form').onsubmit=e=>{e.preventDefault();let d=new FormData(e.target),body=encodeURIComponent('Hi SEYAS, this is '+d.get('company')+'.\nProject: '+d.get('service')+'\nGoal: '+d.get('goal')+'\nTiming: '+(d.get('deadline')||'Flexible'));location.href=(e.submitter?.value==='wa'?'https://wa.me/919605891027?text=':'mailto:services.seyas@gmail.com?subject=SEYAS%20project%20brief&body=')+body}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('stop');
+function toggleMotion(){document.body.classList.toggle('stop');$('.motion').textContent=document.body.classList.contains('stop')?'Play motion':'Pause motion'}
+if($('.motion'))$('.motion').textContent=document.body.classList.contains('stop')?'Play motion':'Pause motion'
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('enter');io.unobserve(e.target)}}));document.querySelectorAll('section,.showcase a').forEach(e=>io.observe(e));
+;{const c=$('canvas'),ctx=c.getContext('2d'),pause=$('#pause'),{sin,cos,PI}=Math;
+for(let i=0;i<3;i++){let el=$('aside span').cloneNode(true);el.setAttribute('aria-hidden',true);$('aside').append(el)}
+let stop=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function state(){document.body.classList.toggle('stop',stop);pause.textContent=stop?'Play':'Pause'}
+state();function toggleHero(){stop=!stop;state();($('.motion')||{}).textContent=stop?'Play motion':'Pause motion'};pause.onclick=toggleHero;
+let spin=0,last=0,drag,a=0;
+const label=document.createElement('canvas'),g=label.getContext('2d');label.width=1500;label.height=530;
+g.fillStyle='#ffca45';g.fillRect(0,0,1500,530);g.textAlign='center';
+for(const x of [375,1125]){
+g.fillStyle='#202315';g.font='bold 29px Arial';g.fillText('GOOD DOG CLUB',x,73);g.font='bold 162px Arial';g.fillText('WAG',x,235,430);
+g.fillStyle='#f04818';for(let [dx,y,r] of [[0,375,57],[-81,337,27],[-32,293,28],[32,293,28],[81,337,27]]){g.beginPath();g.arc(x+dx,y,r,0,7);g.fill()}
+g.fillStyle='#212116';g.font='bold 23px Arial';g.fillText('OAT BITES   /   180 G',x,489)}
+for(let i=0;i<1500;i+=750)for(let j=0;j<6;j++){g.fillStyle=j%2?'#282719':'#f04818';g.beginPath();g.arc(i,45+88*j,30,0,7);g.fill()}
+function draw(){
+let q=ctx;q.clearRect(0,0,960,900);q.save();q.translate(480,812);q.scale(1,.13);let sh=q.createRadialGradient(0,0,1,0,0,320);sh.addColorStop(0,'#18361aaa');sh.addColorStop(1,'#142c1000');q.fillStyle=sh;q.fillRect(-320,-320,640,640);q.restore();
+q.save();q.translate(480,435+18*sin(spin*2));q.rotate(-.18+.08*sin(spin));let angle=a+.89*sin(spin);
+function shade(r){let h=q.createLinearGradient(-r,0,r,0);for(let [p,v] of [[0,'#14080099'],[.11,'#ffffff18'],[.21,'#ffffff49'],[.42,'#fff0'],[.87,'#1c080056'],[.97,'#25090088'],[1,'#ffffff44']])h.addColorStop(p,v);return h}
+function rim(y,r,d,color){q.fillStyle=color;q.beginPath();q.ellipse(0,y+d,r,52,0,0,7);q.fill();q.fillRect(-r,y,2*r,d);q.fillStyle=shade(r);q.fillRect(-r,y,2*r,d);q.fillStyle=color;q.beginPath();q.ellipse(0,y,r,52,0,0,7);q.fill();q.strokeStyle='#ffffff85';q.lineWidth=3;q.stroke()}
+rim(260,239,10,'#b5a386');let h=shade(239);
+for(let x=-239;x<239;x++){let u=Math.asin(x/239),v=52*cos(u),sx=(375+(u+angle)*1500/(2*PI)+150000)%1500;q.drawImage(label,sx,0,1,530,x,-270+v,1.4,530);q.fillStyle=h;q.fillRect(x,-270+v,1,530)}
+rim(-309,245,45,'#e84a1b');q.beginPath();q.ellipse(0,-309,225,44,0,0,7);q.stroke();q.restore()}
+function tick(t){if(!stop&&!drag&&c.offsetWidth&&t-last>35){spin+=Math.min(60,t-last)*.00125;last=t;draw()}requestAnimationFrame(tick)}draw();requestAnimationFrame(tick);
+c.onpointerdown=e=>{drag=[e.clientX,a];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(drag){a=drag[1]-(e.clientX-drag[0])*.012;draw()}};c.onlostpointercapture=()=>drag=null;
+let idx=0,clock;const slides=[...document.querySelectorAll('.slide')];
+function change(n){idx=(idx+n+4)%4;slides.forEach((s,i)=>s.hidden=i!==idx);$('#caption').textContent=['01 / FOLD · Concept','02 / WAG · Drag','03 / WEFT · Denim','04 / Say yes · Type'][idx];$('#caption').href=['fold.html','wag.html','weft.html','say.html'][idx];clearInterval(clock);clock=setInterval(()=>{if(!stop&&!drag&&!document.hidden&&$('#stage').getBoundingClientRect().bottom>0)change(1)},7200)}
+$('#prev').onclick=()=>change(-1);$('#next').onclick=()=>change(1);change(0);
+}</script></body></html>
