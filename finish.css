@@ -88,11 +88,11 @@ body #cin #controls button:nth-child(2){display:inline-flex;align-items:center;j
  :is(#portfolio,#page-services) #field-notes>article{padding:18px 0 10px;gap:9px}
 }
 
-#page-services :is(#field-notes,#organic,#organic + section){background:#000;color:#fff;border-top:1px solid #333}
+#page-services :is(#field-notes,#organic + section),body #organic.deal{background:#000;color:#fff;border-top:1px solid #333}
 #page-services :is(#organic,#organic + section){padding-block:clamp(32px,4vw,70px)}
-#page-services :is(#organic,#organic + section) :is(h2,strong){color:#fff}
-#page-services :is(#organic,#organic + section) p{color:#ddd;margin:14px 0}
-#page-services :is(#organic,#organic + section) small{color:#ff875b}
-#page-services :is(#organic,#organic + section) a{background:#fff;color:#080808;border-color:#fff}
-#page-services :is(#organic,#organic + section) a:hover{background:#ff875b;border-color:#ff875b}
-#page-services #organic a:focus-visible{outline:2px solid #ff875b;outline-offset:4px}
+:is(body #organic.deal,#page-services #organic + section) :is(h2,strong){color:#fff}
+:is(body #organic.deal,#page-services #organic + section) p{color:#ddd;margin:14px 0}
+:is(body #organic.deal,#page-services #organic + section) small{color:#ff875b}
+:is(body #organic.deal,#page-services #organic + section) a{background:#fff;color:#080808;border-color:#fff}
+:is(body #organic.deal,#page-services #organic + section) a:hover{background:#ff875b;border-color:#ff875b}
+body #organic.deal a:focus-visible{outline:2px solid #ff875b;outline-offset:4px}
