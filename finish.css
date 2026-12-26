@@ -42,3 +42,29 @@ body .briefs h3{font:600 clamp(24px,2.6vw,42px)/1.1 'DM Sans',Arial,sans-serif;c
 body .briefs p{color:#ddd;font:400 clamp(16px,1.35vw,22px)/1.55 'DM Sans',Arial,sans-serif;max-width:60ch;margin:0 0 15px}
 body .briefs a{display:inline-block;color:#ff875b;font:600 16px/1.4 'DM Sans',Arial,sans-serif;padding:10px 0;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:700px){body .briefs article{grid-template-columns:1fr;gap:14px}body .briefs h2{margin-bottom:28px}}
+
+@media(max-width:760px){
+ body #page-home #cin{height:max(560px,100svh);touch-action:pan-y pinch-zoom}
+ body #page-home #cin #controls button, body #cin #breakglass span{width:44px;height:44px;min-width:44px}
+ body #cin #controls,body #cin #breakglass{bottom:max(12px,3svh)}
+ body #cin #controls{gap:4px}
+ body #cin #breakglass{padding:0;min-height:44px}
+ body #cin.showtin #fronttin{width:min(74vw,30svh,310px);top:70px}
+ body #cin #fronttin a{padding:9px 11px}
+ body #page-home #cin.showtin #intro{bottom:max(78px,13svh)}
+ body #page-home #cin.showtin #intro h1{font-size:clamp(28px,min(10vw,5.55svh),54px)}
+ body #cin[aria-busy=true] #controls{opacity:.55}
+ body #cin[aria-busy=true] #breakglass span{transform:rotate(45deg)}
+ body header nav.open{max-height:calc(100svh - 72px);overflow:auto}
+ body #cin button,body header button,body a{touch-action:manipulation}
+ body #cin.showtin #plate{transform:none}
+}
+@media(max-width:360px){body #cin #breakglass{font-size:8px;letter-spacing:0}}
+@media(max-height:600px) and (max-width:760px){body #cin.showtin #fronttin{width:145px;top:61px}body #page-home #cin.showtin #intro h1{font-size:29px;margin:8px 0 12px}}
+@media(max-width:760px){
+ body #page-home #intro h1{animation:none}
+ body #cin #fronttin a{white-space:nowrap;letter-spacing:.02em;padding:9px 8px}
+ body #cin.showtin{background:radial-gradient(ellipse at 57% 33%,#9a3918,#090909 79%)}
+ body #cin #controls button:active,body #cin #breakglass:active span{transform:scale(.92);background:#ff632b;color:#111}
+ body #cin #intro a{min-height:44px;align-items:center}
+}

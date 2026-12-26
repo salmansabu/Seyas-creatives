@@ -1,9 +1,10 @@
 (()=>{
 const $=s=>document.querySelector(s),hero=$('#cin'),pic=$('#plate'),motion=matchMedia('(prefers-reduced-motion: reduce)'),rand=Math.random,pi=Math.PI;
+const mobile=matchMedia("(pointer:coarse), (max-width:760px)").matches;
 let off=motion.matches,px=0,py=0,x=0,y=0,last=0,particles=[],frame=0;
 function surface(id,parent){let el=document.createElement('canvas');el.id=id;el.setAttribute('aria-hidden','true');parent.append(el);return el.getContext('2d')}
 const spark=surface('spark',document.body);
-function fit(c,w,h){let d=Math.min(devicePixelRatio,1.5);c.canvas.width=w*d;c.canvas.height=h*d;c.setTransform(d,0,0,d,0,0)}
+function fit(c,w,h){let d=mobile?1:Math.min(devicePixelRatio,1.5);c.canvas.width=w*d;c.canvas.height=h*d;c.setTransform(d,0,0,d,0,0)}
 function size(){fit(spark,innerWidth,innerHeight)}
 size();addEventListener('resize',size)
 function sprinkle(X,Y,n){
@@ -45,9 +46,9 @@ function resetTrail(){previous=null}
 document.addEventListener('mouseleave',resetTrail)
 addEventListener('blur',resetTrail)
 addEventListener('pointerup',resetTrail)
-addEventListener('pointerdown',e=>glitter(e.clientX,e.clientY,9,24),{passive:true})
+addEventListener('pointerdown',e=>glitter(e.clientX,e.clientY,mobile?3:9,24),{passive:true})
 addEventListener('pointermove',e=>{
- if(off)return
+ if(off||e.pointerType==="touch")return
  const X=e.clientX,Y=e.clientY
  if(!previous||e.timeStamp-previous.t>120)previous={X,Y,t:e.timeStamp-30}
  const dx=X-previous.X,dy=Y-previous.Y,len=Math.hypot(dx,dy)
@@ -63,8 +64,8 @@ addEventListener('pointermove',e=>{
 motion.onchange=()=>{off=motion.matches;resetTrail();if(hero)sync()}
 if(!hero)return
 const ctx=surface('shards',hero),controls=document.querySelectorAll('#controls button'),scenes=[['hero.webp','Fashion study in amber light'],['fold.webp','FOLD Coffee packaging concept'],['weft.webp','WEFT denim label study']].map(([url,alt])=>{let im=new Image;im.dataset.scene=url;im.alt=alt;return im})
-const base=document.createElement('canvas');base.width=1600;base.height=1000;
-const bg=base.getContext('2d'),glow=bg.createRadialGradient(1170,480,10,1170,480,620)
+const base=document.createElement('canvas');base.width=mobile?320:1600;base.height=mobile?200:1000;
+const bg=base.getContext('2d'),glow=bg.createRadialGradient(base.width*.731,base.height*.48,2,base.width*.731,base.height*.48,base.width*.388)
 glow.addColorStop(0,'#bd4820');glow.addColorStop(.55,'#55200e');glow.addColorStop(1,'#090909')
 bg.fillStyle=glow;bg.fillRect(0,0,1600,1000)
 const cover=new Image();cover.src=base.toDataURL();cover.alt='';scenes.unshift(cover);pic.src=cover.src;pic.alt=''
@@ -81,9 +82,9 @@ function drift(){
  }
  requestAnimationFrame(drift)
 }
-drift()
+if(!mobile)drift()
 function shatter(cx,cy,w,h){
- const count=17,R=Math.hypot(w,h),list=[],angles=Array.from({length:count},(_,i)=>(i+rand()*.55)*2*pi/count)
+ const count=mobile?6:17,R=Math.hypot(w,h),list=[],angles=Array.from({length:count},(_,i)=>(i+rand()*.55)*2*pi/count)
  let prev=angles.map(()=>[cx,cy])
  for(const r of [.043,.135,.31,.64,1.42]){
  const next=angles.map(a=>{let radius=R*r*(.83+rand()*.31);a+=rand()*.12;return [cx+radius*Math.cos(a),cy+radius*Math.sin(a)]})
@@ -101,7 +102,8 @@ function shatter(cx,cy,w,h){
 async function change(step,e){
  if(busy)return;busy=true
  const next=(current+step+4)%4,img=scenes[next]
- if(!img.src)img.src=img.dataset.scene; try{await img.decode()}catch{busy=false;return}
+ hero.setAttribute('aria-busy','true')
+ if(!img.src)img.src=img.dataset.scene; try{await img.decode()}catch{busy=false;return}finally{hero.removeAttribute('aria-busy')}
  let box=hero.getBoundingClientRect(),w=box.width,h=box.height,cx=e?.clientX-box.left,cy=e?.clientY-box.top
  if(!e||!e.detail||e.target.closest('button')){cx=w*.7;cy=h*.48}
  let b=pic.getBoundingClientRect(),old=scenes[current],scale=Math.max(b.width/old.naturalWidth,b.height/old.naturalHeight),iw=old.naturalWidth*scale,ih=old.naturalHeight*scale;
@@ -114,9 +116,9 @@ async function change(step,e){
 }
 function swap(){current=next;hero.classList.toggle('showtin',next===0);pic.src=img.src;pic.alt=img.alt;$('#controls span').textContent='0'+(next+1)+' / 04'}
  if(off||!(old.naturalWidth||old.width)){swap();busy=false;return}
- fit(ctx,w,h);const pieces=shatter(cx,cy,w,h),start=performance.now();sprinkle(cx+box.left,cy+box.top,75)
+ fit(ctx,w,h);const pieces=shatter(cx,cy,w,h),start=performance.now();sprinkle(cx+box.left,cy+box.top,mobile?9:75)
  function render(now){
- let f=Math.max(0,(now-start)/1260);ctx.clearRect(0,0,w,h)
+ let f=Math.max(0,(now-start)/(mobile?410:1260));ctx.clearRect(0,0,w,h)
  if(f>=1||off||hero.clientWidth!==w){busy=false;return}
  for(let p of pieces){
  const k=Math.min(1,Math.max(0,(f-.12-.07*p.r)*1.35)),q=k*k,zoom=1/(1-p.depth*k)
@@ -131,6 +133,19 @@ function swap(){current=next;hero.classList.toggle('showtin',next===0);pic.src=i
  }
  render(start);swap()
 }
-hero.onclick=e=>{if(!e.target.closest('a,button,#fronttin'))change(1,e)}
+let swipe=null,ignoreUntil=0;
+hero.addEventListener('touchstart',e=>{
+ swipe=e.touches.length===1&&!e.target.closest('a,button,#fronttin canvas')?e.touches[0]:null
+},{passive:true})
+hero.addEventListener('touchcancel',()=>swipe=null)
+hero.addEventListener('touchend',e=>{
+ if(!swipe)return
+ const dx=e.changedTouches[0].clientX-swipe.clientX,dy=e.changedTouches[0].clientY-swipe.clientY
+ swipe=null
+ if(Math.abs(dx)>42&&Math.abs(dx)>1.6*Math.abs(dy)){
+  ignoreUntil=performance.now()+400;change(dx<0?1:-1)
+ }
+},{passive:true})
+hero.onclick=e=>{if(performance.now()>ignoreUntil&&!e.target.closest('a,button,#fronttin'))change(1,e)}
 $('#breakglass').onclick=e=>change(1,e);controls[0].onclick=e=>change(-1,e);controls[2].onclick=e=>change(1,e);controls[1].onclick=()=>{off=!off;sync()}
 })()
