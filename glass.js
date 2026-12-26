@@ -13,7 +13,7 @@ function pref(){
 let off=pref(),px=0,py=0,x=0,y=0,last=0,particles=[],frame=0;
 function surface(id,parent){let el=document.createElement('canvas');el.id=id;el.setAttribute('aria-hidden','true');parent.append(el);return el.getContext('2d')}
 const spark=surface('spark',document.body);
-function fit(c,w,h){let d=mobile?1:Math.min(devicePixelRatio,1.5);c.canvas.width=w*d;c.canvas.height=h*d;c.setTransform(d,0,0,d,0,0)}
+function fit(c,w,h){let d=mobile?1:Math.min(1,1400/w);c.canvas.width=w*d;c.canvas.height=h*d;c.setTransform(d,0,0,d,0,0)}
 function size(){fit(spark,innerWidth,innerHeight)}
 size();addEventListener('resize',size)
 function sprinkle(X,Y,n){
@@ -22,7 +22,7 @@ function sprinkle(X,Y,n){
  let a=rand()*2*pi,v=n>5?2+rand()*12:rand()*1.9;
  particles.push({X,Y,vx:v*Math.cos(a),vy:v*Math.sin(a)-1,a,l:1,r:1+rand()*3,c:rand()<.66?'#ff632b':'#fff'})
  }
- particles=particles.slice(-110);if(!frame)frame=requestAnimationFrame(draw)
+ particles=particles.slice(-48);if(!frame)frame=requestAnimationFrame(draw)
 }
 function draw(now){
  const dt=Math.min(2.4,(now-last)/16.67||1);last=now;spark.clearRect(0,0,innerWidth,innerHeight);
@@ -48,7 +48,7 @@ function glitter(X,Y,count,spread){
    vx:Math.cos(theta)*.45,vy:Math.sin(theta)*.45-.88,a:-.18+rand()*.24,l:1,
    r:i?2+rand()*4:8+rand()*4,c:'#fac646'})
  }
- particles=particles.slice(-110)
+ particles=particles.slice(-48)
  if(!frame)frame=requestAnimationFrame(draw)
 }
 function resetTrail(){previous=null}
@@ -62,7 +62,7 @@ addEventListener('pointermove',e=>{
  if(!previous||e.timeStamp-previous.t>120)previous={X,Y,t:e.timeStamp-30}
  const dx=X-previous.X,dy=Y-previous.Y,len=Math.hypot(dx,dy)
  if(len>=14||e.timeStamp-previous.t>=26){
-  const steps=Math.min(6,Math.max(1,Math.floor(len/14)))
+  const steps=Math.min(3,Math.max(1,Math.floor(len/20)))
   for(let j=1;j<=steps;j++)glitter(previous.X+dx*j/steps,previous.Y+dy*j/steps,3,12)
   previous={X,Y,t:e.timeStamp}
  }
@@ -86,7 +86,7 @@ motion.onchange=()=>{
 }
 if(!hero){applyMotion();return}
 const ctx=surface('shards',hero),controls=document.querySelectorAll('#controls button'),scenes=[['hero.webp','Fashion study in amber light'],['fold.webp','FOLD Coffee packaging concept'],['weft.webp','WEFT denim label study']].map(([url,alt])=>{let im=new Image;im.dataset.scene=url;im.alt=alt;return im})
-const base=document.createElement('canvas');base.width=mobile?320:1600;base.height=mobile?200:1000;
+const base=document.createElement('canvas');base.width=mobile?320:640;base.height=mobile?200:400;
 const bg=base.getContext('2d'),glow=bg.createRadialGradient(base.width*.731,base.height*.48,2,base.width*.731,base.height*.48,base.width*.388)
 glow.addColorStop(0,'#bd4820');glow.addColorStop(.55,'#55200e');glow.addColorStop(1,'#090909')
 bg.fillStyle=glow;bg.fillRect(0,0,1600,1000)
@@ -94,19 +94,26 @@ const cover=new Image();cover.src=base.toDataURL();cover.alt='';scenes.unshift(c
 let current=0,busy=false,clock=0;
 function sync(){
  document.body.classList.toggle('fxoff',off);controls[1].textContent=off?(desktop?'▶ Play motion':'▷'):'Ⅱ';controls[1].title=off?'Play motion':'Pause motion';controls[1].setAttribute('aria-label',off?'Play motion':'Pause motion')
- if(off){resetTrail();pic.style.transform='none'}
+ if(off){resetTrail();pic.style.transform='none'}else resumeDrift()
 }
+let driftFrame=0,inView=true;
+function resumeDrift(){
+ if(!mobile&&!off&&inView&&!driftFrame)driftFrame=requestAnimationFrame(drift)
+}
+if(!mobile&&window.IntersectionObserver)new IntersectionObserver(([entry])=>{
+ inView=entry.isIntersecting;resumeDrift()
+}).observe(hero);
 applyMotion()
 function drift(){
- if(!off&&!busy&&scrollY<hero.clientHeight){
+ driftFrame=0
+ if(!off&&!busy&&inView){
  x+=(px*30-x)*.06;y+=(py*22-y)*.06;clock+=.008
  pic.style.transform='translate3d('+x+'px,'+(y+scrollY*.14)+'px,0) scale('+(1.025+.02*Math.sin(clock)+scrollY*.00009)+')'
  }
- requestAnimationFrame(drift)
+ resumeDrift()
 }
-if(!mobile)drift()
 function shatter(cx,cy,w,h){
- const count=mobile?6:17,R=Math.hypot(w,h),list=[],angles=Array.from({length:count},(_,i)=>(i+rand()*.55)*2*pi/count)
+ const count=mobile?6:12,R=Math.hypot(w,h),list=[],angles=Array.from({length:count},(_,i)=>(i+rand()*.55)*2*pi/count)
  let prev=angles.map(()=>[cx,cy])
  for(const r of [.043,.135,.31,.64,1.42]){
  const next=angles.map(a=>{let radius=R*r*(.83+rand()*.31);a+=rand()*.12;return [cx+radius*Math.cos(a),cy+radius*Math.sin(a)]})
@@ -138,9 +145,9 @@ async function change(step,e){
 }
 function swap(){current=next;hero.classList.toggle('showtin',next===0);pic.src=img.src;pic.alt=img.alt;$('#controls span').textContent='0'+(next+1)+' / 04'}
  if(off||!(old.naturalWidth||old.width)){swap();busy=false;return}
- fit(ctx,w,h);const pieces=shatter(cx,cy,w,h),start=performance.now();sprinkle(cx+box.left,cy+box.top,mobile?9:75)
+ fit(ctx,w,h);const pieces=shatter(cx,cy,w,h),start=performance.now();sprinkle(cx+box.left,cy+box.top,mobile?9:32)
  function render(now){
- let f=Math.max(0,(now-start)/(mobile?410:1260));ctx.clearRect(0,0,w,h)
+ let f=Math.max(0,(now-start)/(mobile?410:760));ctx.clearRect(0,0,w,h)
  if(f>=1||off||hero.clientWidth!==w){busy=false;return}
  for(let p of pieces){
  const k=Math.min(1,Math.max(0,(f-.12-.07*p.r)*1.35)),q=k*k,zoom=1/(1-p.depth*k)
