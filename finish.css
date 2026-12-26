@@ -33,3 +33,12 @@ body footer#contact{padding-top:56px}
 }
 @keyframes unfold{from{opacity:0;transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){body[data-look] header nav.open{animation:none}#contact .signature:hover span{transform:none}}
+
+body .briefs{padding:clamp(48px,7vw,112px) 5%;background:#101012;color:#fff;border-top:1px solid #333}
+body .briefs small{font:600 12px/1.5 'DM Sans',Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#ff7644}
+body .briefs h2{margin:20px 0 40px;font:650 clamp(35px,5vw,83px)/1.05 'DM Sans',Arial,sans-serif;letter-spacing:-.055em;color:white;max-width:21ch}
+body .briefs article{border-top:1px solid #444;padding:30px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:4vw}
+body .briefs h3{font:600 clamp(24px,2.6vw,42px)/1.1 'DM Sans',Arial,sans-serif;color:white;letter-spacing:-.04em;margin:0}
+body .briefs p{color:#ddd;font:400 clamp(16px,1.35vw,22px)/1.55 'DM Sans',Arial,sans-serif;max-width:60ch;margin:0 0 15px}
+body .briefs a{display:inline-block;color:#ff875b;font:600 16px/1.4 'DM Sans',Arial,sans-serif;padding:10px 0;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:700px){body .briefs article{grid-template-columns:1fr;gap:14px}body .briefs h2{margin-bottom:28px}}

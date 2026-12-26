@@ -21,7 +21,8 @@ function rim(y,r,d,color){q.fillStyle=color;q.beginPath();q.ellipse(0,y+d,r,52,0
 rim(260,239,10,'#b5a386');let h=shade(239);
 for(let x=-239;x<239;x++){let u=Math.asin(x/239),v=52*cos(u),sx=(375+(u+angle)*1500/(2*PI)+150000)%1500;q.drawImage(label,sx,0,1,530,x,-270+v,1.4,530);q.fillStyle=h;q.fillRect(x,-270+v,1,530)}
 rim(-309,245,45,'#e84a1b');q.beginPath();q.ellipse(0,-309,225,44,0,0,7);q.stroke();q.restore()}
-function tick(t){if(!stop&&!drag&&c.offsetWidth&&t-last>35){spin+=Math.min(60,t-last)*.00125;last=t;draw()}requestAnimationFrame(tick)}draw();requestAnimationFrame(tick);
+let visible=true; if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting}).observe(c);
+function tick(t){if(visible&&!document.hidden&&!stop&&!drag&&c.offsetWidth&&t-last>35){spin+=Math.min(60,t-last)*.00125;last=t;draw()}requestAnimationFrame(tick)}draw();requestAnimationFrame(tick);
 c.onpointerdown=e=>{drag=[e.clientX,a];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(drag){a=drag[1]-(e.clientX-drag[0])*.012;draw()}};c.onlostpointercapture=()=>drag=null;
 
 c.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();a+=e.key==='ArrowLeft'?.25:-.25;draw()}}

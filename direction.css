@@ -1,4 +1,4 @@
-@font-face{font-family:DM Sans;src:url(dm-sans.ttf) format('truetype');font-weight:100 1000;font-display:swap}
+@font-face{font-family:DM Sans;src:url(dm-sans.woff2) format('woff2'),url(dm-sans.ttf) format('truetype');font-weight:100 1000;font-display:swap}
 :root{--ink:#0d0d11;--paper:#fff;--accent:#ff632b;--fog:#c3c7cb;--panel:#121217;--hair:#333339;color-scheme:dark}
 body[data-look],body[data-look] header,body[data-look] nav.open,body[data-look] footer,body .lab,body #portfolio,body #projects.brandstrip,body #skills,body section.more{background:var(--ink);color:white;border-color:var(--hair)}
 body,body :is(h1,h2,h3,p,summary,button,.pill,.logo,.line,input,select,textarea,.tile strong,small,.lead),body #page-home section h2,body #portfolio #projects.brandstrip h1,body #page-home #projects.brandstrip h2,body #page-home #intro h1,body #page-home .deal h2,body .deal h2,body .more h2,body .deal strong,body .brief .lead{font-family:'DM Sans',Arial,sans-serif!important}

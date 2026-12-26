@@ -62,7 +62,7 @@ addEventListener('pointermove',e=>{
 },{passive:true})
 motion.onchange=()=>{off=motion.matches;resetTrail();if(hero)sync()}
 if(!hero)return
-const ctx=surface('shards',hero),controls=document.querySelectorAll('#controls button'),scenes=[['hero.webp','Fashion study in amber light'],['fold.webp','FOLD Coffee packaging concept'],['weft.webp','WEFT denim label study']].map(([url,alt])=>{let im=new Image;im.src=url;im.alt=alt;return im})
+const ctx=surface('shards',hero),controls=document.querySelectorAll('#controls button'),scenes=[['hero.webp','Fashion study in amber light'],['fold.webp','FOLD Coffee packaging concept'],['weft.webp','WEFT denim label study']].map(([url,alt])=>{let im=new Image;im.dataset.scene=url;im.alt=alt;return im})
 const base=document.createElement('canvas');base.width=1600;base.height=1000;
 const bg=base.getContext('2d'),glow=bg.createRadialGradient(1170,480,10,1170,480,620)
 glow.addColorStop(0,'#bd4820');glow.addColorStop(.55,'#55200e');glow.addColorStop(1,'#090909')
@@ -101,7 +101,7 @@ function shatter(cx,cy,w,h){
 async function change(step,e){
  if(busy)return;busy=true
  const next=(current+step+4)%4,img=scenes[next]
- try{await img.decode()}catch{busy=false;return}
+ if(!img.src)img.src=img.dataset.scene; try{await img.decode()}catch{busy=false;return}
  let box=hero.getBoundingClientRect(),w=box.width,h=box.height,cx=e?.clientX-box.left,cy=e?.clientY-box.top
  if(!e||!e.detail||e.target.closest('button')){cx=w*.7;cy=h*.48}
  let b=pic.getBoundingClientRect(),old=scenes[current],scale=Math.max(b.width/old.naturalWidth,b.height/old.naturalHeight),iw=old.naturalWidth*scale,ih=old.naturalHeight*scale;
