@@ -68,3 +68,9 @@ body .briefs a{display:inline-block;color:#ff875b;font:600 16px/1.4 'DM Sans',Ar
  body #cin #controls button:active,body #cin #breakglass:active span{transform:scale(.92);background:#ff632b;color:#111}
  body #cin #intro a{min-height:44px;align-items:center}
 }
+
+body #cin #controls button:nth-child(2){display:inline-flex;align-items:center;justify-content:center}
+@media(min-width:761px) and (pointer:fine){
+ body #cin #controls button[aria-label="Play motion"]{width:auto;min-width:134px;padding:0 17px;border-radius:32px;background:#ff702f;color:#111;font:700 14px Arial,sans-serif;white-space:nowrap}
+ body #cin #controls button:focus-visible{outline:3px solid white;outline-offset:4px}
+}

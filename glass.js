@@ -1,7 +1,16 @@
 (()=>{
 const $=s=>document.querySelector(s),hero=$('#cin'),pic=$('#plate'),motion=matchMedia('(prefers-reduced-motion: reduce)'),rand=Math.random,pi=Math.PI;
 const mobile=matchMedia("(pointer:coarse), (max-width:760px)").matches;
-let off=motion.matches,px=0,py=0,x=0,y=0,last=0,particles=[],frame=0;
+const desktop=!mobile, key='seyas-desktop-motion-v1';
+function pref(){
+ if(desktop)try{
+  const choice=localStorage.getItem(key);
+  if(choice==='pause')return true;
+  if(choice==='play')return false;
+ }catch{}
+ return motion.matches
+}
+let off=pref(),px=0,py=0,x=0,y=0,last=0,particles=[],frame=0;
 function surface(id,parent){let el=document.createElement('canvas');el.id=id;el.setAttribute('aria-hidden','true');parent.append(el);return el.getContext('2d')}
 const spark=surface('spark',document.body);
 function fit(c,w,h){let d=mobile?1:Math.min(devicePixelRatio,1.5);c.canvas.width=w*d;c.canvas.height=h*d;c.setTransform(d,0,0,d,0,0)}
@@ -61,8 +70,21 @@ addEventListener('pointermove',e=>{
  px=X/innerWidth-.5;py=Y/innerHeight-.5;
  const tile=e.target.closest('.tile');if(tile){tile.style.setProperty('--rx',-py*9+'deg');tile.style.setProperty('--ry',px*9+'deg')}
 },{passive:true})
-motion.onchange=()=>{off=motion.matches;resetTrail();if(hero)sync()}
-if(!hero)return
+function applyMotion(){
+ if(desktop){
+  document.body.classList.toggle('motion-enabled',!off)
+  document.body.classList.toggle('stop',off)
+  const toggle=$('.stripbutton')
+  if(toggle&&toggle.getAttribute('aria-label')===(off?'Pause':'Play')+' logo animation')toggle.click()
+ }
+ if(hero)sync()
+ document.dispatchEvent(new CustomEvent('seyas-motion',{detail:off}))
+}
+motion.onchange=()=>{
+ if(desktop)try{localStorage.removeItem(key)}catch{}
+ off=motion.matches;resetTrail();applyMotion()
+}
+if(!hero){applyMotion();return}
 const ctx=surface('shards',hero),controls=document.querySelectorAll('#controls button'),scenes=[['hero.webp','Fashion study in amber light'],['fold.webp','FOLD Coffee packaging concept'],['weft.webp','WEFT denim label study']].map(([url,alt])=>{let im=new Image;im.dataset.scene=url;im.alt=alt;return im})
 const base=document.createElement('canvas');base.width=mobile?320:1600;base.height=mobile?200:1000;
 const bg=base.getContext('2d'),glow=bg.createRadialGradient(base.width*.731,base.height*.48,2,base.width*.731,base.height*.48,base.width*.388)
@@ -71,10 +93,10 @@ bg.fillStyle=glow;bg.fillRect(0,0,1600,1000)
 const cover=new Image();cover.src=base.toDataURL();cover.alt='';scenes.unshift(cover);pic.src=cover.src;pic.alt=''
 let current=0,busy=false,clock=0;
 function sync(){
- document.body.classList.toggle('fxoff',off);controls[1].textContent=off?'▷':'Ⅱ';controls[1].setAttribute('aria-label',off?'Play motion':'Pause motion')
+ document.body.classList.toggle('fxoff',off);controls[1].textContent=off?(desktop?'▶ Play motion':'▷'):'Ⅱ';controls[1].title=off?'Play motion':'Pause motion';controls[1].setAttribute('aria-label',off?'Play motion':'Pause motion')
  if(off){resetTrail();pic.style.transform='none'}
 }
-sync()
+applyMotion()
 function drift(){
  if(!off&&!busy&&scrollY<hero.clientHeight){
  x+=(px*30-x)*.06;y+=(py*22-y)*.06;clock+=.008
@@ -147,5 +169,7 @@ hero.addEventListener('touchend',e=>{
  }
 },{passive:true})
 hero.onclick=e=>{if(performance.now()>ignoreUntil&&!e.target.closest('a,button,#fronttin'))change(1,e)}
-$('#breakglass').onclick=e=>change(1,e);controls[0].onclick=e=>change(-1,e);controls[2].onclick=e=>change(1,e);controls[1].onclick=()=>{off=!off;sync()}
+$('#breakglass').onclick=e=>change(1,e);controls[0].onclick=e=>change(-1,e);controls[2].onclick=e=>change(1,e);controls[1].onclick=()=>{off=!off;
+ if(desktop)try{localStorage.setItem(key,off?'pause':'play')}catch{}
+ applyMotion()}
 })()

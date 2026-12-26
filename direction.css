@@ -56,7 +56,7 @@ body .tile img{transition:transform .5s}
 body .tile:hover img{transform:scale(1.12) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 body.fxoff *,body.fxoff *:before,body.fxoff *:after{animation-play-state:paused!important}
 @media(max-width:760px){#plate{object-position:78% center}#cin:after{background:linear-gradient(#0006,transparent 20%,#0009 53%,#000e)}#cin #breakglass{bottom:4%;font-size:9px;letter-spacing:.05em;gap:6px}#breakglass span,#cin #controls button{width:36px;height:36px}#cin #controls span{display:none}#cin #controls{bottom:4%;gap:5px}body #page-home #intro h1{font-size:min(11.7vw,9vh)}}
-@media(prefers-reduced-motion:reduce){#controls button:nth-child(2){display:none}body .tile:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){body .tile:hover img{transform:none}}
 body #cin{cursor:auto}
 .tinbox{background:radial-gradient(circle at 38% 33%,#e9f6ac,#acc883 64%,#748a4a);position:relative;display:grid;place-items:center;aspect-ratio:1.26;border-radius:14px;overflow:hidden}
 .tinbox canvas{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;margin:0;cursor:grab;touch-action:pan-y}

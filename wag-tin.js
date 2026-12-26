@@ -3,7 +3,8 @@ const c=document.querySelector('.tinbox canvas,#fronttin canvas'),ctx=c.getConte
 const compact=matchMedia('(pointer:coarse), (max-width:760px)').matches;
 if(compact){c.width=480;c.height=450;ctx.scale(.5,.5)}
 const btn=document.querySelector('.tinbox button');
-let stop=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stop=compact?matchMedia('(prefers-reduced-motion: reduce)').matches:document.body.classList.contains('stop');
+document.addEventListener('seyas-motion',e=>{stop=e.detail;if(btn)sync()});
 function sync(){btn.textContent=stop?'Play':'Pause';btn.setAttribute('aria-label',btn.textContent+' WAG rotation')}
 if(btn){btn.onclick=()=>{stop=!stop;sync()};sync()}
 else new MutationObserver(()=>{stop=document.body.classList.contains('fxoff')}).observe(document.body,{attributes:true,attributeFilter:['class']});
@@ -21,10 +22,10 @@ q.save();q.translate(480,435+18*sin(spin*2));q.rotate(-.18+.08*sin(spin));let an
 function shade(r){let h=q.createLinearGradient(-r,0,r,0);for(let [p,v] of [[0,'#14080099'],[.11,'#ffffff18'],[.21,'#ffffff49'],[.42,'#fff0'],[.87,'#1c080056'],[.97,'#25090088'],[1,'#ffffff44']])h.addColorStop(p,v);return h}
 function rim(y,r,d,color){q.fillStyle=color;q.beginPath();q.ellipse(0,y+d,r,52,0,0,7);q.fill();q.fillRect(-r,y,2*r,d);q.fillStyle=shade(r);q.fillRect(-r,y,2*r,d);q.fillStyle=color;q.beginPath();q.ellipse(0,y,r,52,0,0,7);q.fill();q.strokeStyle='#ffffff85';q.lineWidth=3;q.stroke()}
 rim(260,239,10,'#b5a386');let h=shade(239);
-const step=compact?6:1;
+const step=compact?6:3;
 for(let x=-239;x<239;x+=step){
  const width=Math.min(step,239-x),u=Math.asin(x/239),v=52*cos(u),sx=(375+(u+angle)*1500/(2*PI)+150000)%1500;
- const sw=compact?(Math.asin((x+width)/239)-u)*1500/(2*PI):1;
+ const sw=(Math.asin((x+width)/239)-u)*1500/(2*PI);
  q.drawImage(label,sx,0,sw,530,x,-270+v,width+.5,530);
  if(sx+sw>1500){const part=(1500-sx)/sw;q.drawImage(label,0,0,sx+sw-1500,530,x+part*width,-270+v,(1-part)*width+.5,530)}
 }
