@@ -1,0 +1,35 @@
+body footer#contact{display:block;background:#090909;padding:6vw 5% 2vw;overflow:hidden;border-top:1px solid #333}
+#contact .closing{display:grid;grid-template-columns:1.6fr 1fr;align-items:end;gap:5vw}
+#contact .closing h2{font-size:clamp(40px,5.7vw,100px);line-height:1;letter-spacing:-.065em;margin:24px 0;color:white}
+#contact .closing small{color:#ff632b;letter-spacing:.13em}
+#contact .choices{display:flex;gap:10px;flex-wrap:wrap;max-width:640px}
+#contact .choices a{margin:0;border:1px solid #666;padding:12px 18px;font-size:15px;border-radius:35px;transition:.22s}
+#contact .choices a:first-child,#contact .choices a:hover{background:#ff632b;color:#090909;border-color:#ff632b;opacity:1}
+#contact .choices a:first-child:hover{background:white;border-color:white}
+#contact .reach{font-size:clamp(15px,1.45vw,24px);overflow-wrap:anywhere}
+#contact .reach a{border-bottom:1px solid #444;padding-bottom:14px}
+#contact .reach a:hover{color:#ff632b}
+#contact .signature{display:flex;align-items:center;justify-content:flex-start;width:fit-content;gap:.22em;margin:40px 0 24px;font-size:clamp(36px,5vw,68px);font-weight:900;letter-spacing:-.065em;line-height:.8;color:white}
+#contact .signature:hover{opacity:1}
+#contact .signature span{display:inline-block;color:#ff632b;font-size:.76em;letter-spacing:0;transition:transform .85s cubic-bezier(.2,.8,.3,1)}
+#contact .signature:is(:hover,:focus-visible) span{transform:rotate(180deg)}
+#contact .base{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #333;font-size:13px;color:#ccc}
+#contact .base a{padding:10px 0}
+header nav a[aria-current=page]:not(.pill){color:#ff632b}
+@media(max-width:800px){
+body[data-look] header{gap:8px;padding:16px 5%}
+body[data-look] header .logo{font-size:26px}
+body[data-look] header .logo:after{font-size:15px}
+body[data-look] header #menu{margin-left:auto;padding:11px 16px}
+body[data-look] header nav:not(.open){display:none}
+body[data-look] header nav.open{background:#0a0a0a;padding:10px 5% 28px;max-height:calc(100dvh - 76px);overflow:auto;box-shadow:0 22px 45px #0007;animation:unfold .28s ease-out}
+body[data-look] header nav.open a:not(.pill){font-size:clamp(25px,6vw,36px);letter-spacing:-.05em;border-bottom:1px solid #333}
+header nav.open a:not(.pill):after{content:'↗';float:right;color:#ff632b}
+header nav.open .pill{margin-top:24px}
+#contact .closing{grid-template-columns:1fr;gap:24px}
+body footer#contact{padding-top:56px}
+#contact .choices a{font-size:14px;padding:12px}
+#contact .signature{margin:28px 0 20px}
+}
+@keyframes unfold{from{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){body[data-look] header nav.open{animation:none}#contact .signature:hover span{transform:none}}
