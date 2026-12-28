@@ -1,0 +1,66 @@
+#meta-form {
+    display: grid;
+    gap: 12px;
+}
+
+#meta-form label {
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+#meta-form input,
+#meta-form textarea,
+#meta-form select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #b5b0a6;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #171714;
+    font: inherit;
+}
+
+#meta-form textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+#meta-form .help {
+    margin: 0;
+    font-size: 13px;
+}
+
+#meta-form .primary {
+    justify-self: start;
+    margin-top: 15px;
+}
+
+#output {
+    width: 100%;
+    padding: 20px;
+    background: #171714;
+    color: #f4e6d0;
+    border: 1px solid #171714;
+    border-radius: 12px;
+    font: 14px/1.7 monospace;
+    resize: vertical;
+    min-height: 260px;
+}
+
+#status.error {
+    color: #a44220;
+}
+
+@media (max-width: 600px) {
+    #meta-form .primary {
+        width: 100%;
+    }
+
+    #results .actions {
+        flex-direction: column;
+    }
+
+    #results .actions button {
+        width: 100%;
+    }
+}
