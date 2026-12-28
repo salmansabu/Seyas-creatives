@@ -102,20 +102,16 @@ if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()
         try{url=publicRobotsURL($("website").value);}catch(e){status(e.message==="Invalid URL"?"Enter a valid public website address.":e.message,true);return;}
         $("open-file").href=url.href;$("manual-help").hidden=false;
         $("check-site").disabled=true;status("Checking "+url.href+"…");
-        controller=new AbortController();const activeController=controller;const timer=setTimeout(()=>activeController.abort(),10000);
+        controller=new AbortController();const activeController=controller;const timer=setTimeout(()=>activeController.abort(),22000);
         try{
-            const response=await fetch(url.href,{mode:"cors",credentials:"omit",referrerPolicy:"no-referrer",signal:activeController.signal,cache:"no-store"});
+            const response=await fetch("/api/seo-discovery",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"robots",origin:url.origin}),signal:activeController.signal});
+            const data=await response.json();
             if(id!==requestId)return;
-            if(response.status===404){status("The website returned 404 for this URL. No file was found at this address; verify the preferred domain and platform before creating one.",true);return;}
-            if(!response.ok){throw new Error("The website returned HTTP "+response.status+".");}
-            if(/text\/html/i.test(response.headers.get("content-type")||""))throw new Error("The website returned a web page rather than plain text.");
-            const reader=response.body?.getReader();if(!reader)throw new Error("No readable response.");
-            let size=0,raw="";const decoder=new TextDecoder();
-            try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>SIZE_LIMIT){await reader.cancel();throw new Error("This file exceeds 500 KiB.");}raw+=decoder.decode(value,{stream:true});}raw+=decoder.decode();}finally{reader.releaseLock();}
-            if(id!==requestId)return;
-            show(raw,"Read the public robots.txt from "+url.origin+".");
+            if(!response.ok)throw new Error(data.error||"Discovery temporarily unavailable.");
+            if(data.missing){status("No robots.txt file was found at this address. Verify your preferred domain and platform before creating one.",true);return;}
+            show(data.raw,"Read the public robots.txt from "+data.origin+".");
         }catch(e){
-            if(id===requestId){status("Automatic check could not read this file. The website may restrict cross-site requests, be unavailable, or return an unsupported response. Open it manually and paste or upload the text.",true);$("paste-details").open=true;}
+            if(id===requestId){status("Automatic check could not read this file. "+(activeController.signal.aborted?"Discovery timed out.":e.message)+" Open it manually and paste or upload the text.",true);$("paste-details").open=true;}
         }finally{clearTimeout(timer);if(id===requestId){$("check-site").disabled=false;controller=null;}}
     });
     $("explain-file").addEventListener("click",()=>{

@@ -62,58 +62,33 @@ if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()
         if(all.length>MAX_URLS)throw Error("The combined list exceeds "+MAX_URLS+" entries. Review or split the existing list.");
         $("urls").value=all.join("\n");invalidate();return all.length-old.length;
     }
-    async function fetchText(url,signal){
-        const response=await fetch(url,{mode:"cors",credentials:"omit",referrerPolicy:"no-referrer",signal,cache:"no-store"});
-        if(!response.ok)throw Error("HTTP "+response.status);
-        if(!response.body)throw Error("No readable response");
-        const reader=response.body.getReader(),decoder=new TextDecoder();let size=0,raw="";
-        try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>MAX_BYTES){await reader.cancel();throw Error("Response too large");}raw+=decoder.decode(value,{stream:true});}raw+=decoder.decode();}finally{reader.releaseLock();}
-        return {raw,url:response.url||url};
-    }
-    function discoverLinks(raw,origin){
-        const template=document.createElement("template");template.innerHTML=raw;
-        const urls=[origin+"/"];
-        for(const node of template.content.querySelectorAll("a[href]")){
-            const link=node.getAttribute("href");
-            try{const u=new URL(link,origin+"/");if(u.origin===origin&&!u.username&&!u.password&&!u.search&&!/\.(?:pdf|jpg|jpeg|png|webp|svg|zip|xml|txt|mp4|mp3|css|js)$/i.test(u.pathname)){u.hash="";urls.push(u.href);} }catch{}
-            if(urls.length>=500)break;
-        }
-        return [...new Set(urls)];
-    }
     $("website-form").addEventListener("submit",async e=>{
         e.preventDefault();cancel();const id=epoch;let origin;
         try{origin=getOrigin($("website").value);}catch(err){announce("discovery-status",err.message,true);return;}
         $("open-sitemap").href=origin+"/sitemap.xml";$("manual-path").hidden=true;$("find").disabled=true;announce("discovery-status","Looking for a public sitemap…");
-        controller=new AbortController();const active=controller,timer=setTimeout(()=>active.abort(),18000);
-        let urls=[],note="",skipped=0;
+        controller=new AbortController();const active=controller,timer=setTimeout(()=>active.abort(),22000);
+        let urls=[],note="",skipped=0,failure="";
         try{
-            const res=await fetchText(origin+"/sitemap.xml",active.signal);
-            if(new URL(res.url).origin!==origin)throw Error("Sitemap redirected to a different origin");
-            const parsed=parseXML(res.raw);
-            if(parsed.kind==="urlset"){urls=parsed.urls;note="Found URLs in your existing sitemap.";}
-            else{
-                // Only fetch a small number of same-origin child sitemap files; no recursive crawl.
-                for(const loc of parsed.urls.slice(0,6)){
-                    if(active.signal.aborted)break;
-                    try{
-                        const u=new URL(loc);if(u.origin!==origin||u.username||u.password||u.hash)throw Error("Different sitemap host");
-                        const child=await fetchText(u.href,active.signal);
-                        if(new URL(child.url).origin!==origin)throw Error("Child redirected");
-                        const result=parseXML(child.raw);if(result.kind!=="urlset")throw Error("Nested sitemap index");
-                        if(urls.length+result.urls.length>MAX_URLS){skipped++;break;}urls.push(...result.urls);
-                    }catch{skipped++;}
+            const response=await fetch("/api/seo-discovery",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"sitemap",origin}),signal:active.signal});
+            const data=await response.json();
+            if(!response.ok)throw Error(data.error||"Discovery temporarily unavailable.");
+            if(data.origin!==origin){
+                const host=value=>new URL(value).hostname.replace(/^www\./,"");
+                if(host(data.origin)!==host(origin))throw Error("Different website domain.");
+                origin=getOrigin(data.origin);$("website").value=origin;$("open-sitemap").href=origin+"/sitemap.xml";
+            }
+            skipped=data.skipped||0;
+            if(data.source==="homepage"){urls=data.urls;note="Found homepage links only (not a full site crawl).";}
+            else {
+                for(const raw of data.documents||[]){
+                    try{const parsed=parseXML(raw);if(parsed.kind!=="urlset"||urls.length+parsed.urls.length>MAX_URLS){skipped++;continue;}urls.push(...parsed.urls);}catch{skipped++;}
                 }
-                skipped+=Math.max(0,parsed.urls.length-6);
-                note="Read available child sitemaps."+(skipped?" Some child sitemaps were not imported; check the original index.":"");
+                note="Found URLs in the public sitemap."+(skipped?" Some sitemap files could not be imported; review the original.":"");
             }
-        }catch{
-            if(!active.signal.aborted){
-                try{const home=await fetchText(origin+"/",active.signal);if(new URL(home.url).origin!==origin)throw Error("Homepage redirected to a different origin");urls=discoverLinks(home.raw,origin);note="Found links on the homepage only. This is not a full site crawl."; }catch{}
-            }
-        }
+        }catch(err){failure=active.signal.aborted?"Discovery timed out.":err.message;}
         if(id!==epoch){clearTimeout(timer);return;}
         clearTimeout(timer);controller=null;$("find").disabled=false;
-        if(!urls.length){announce("discovery-status","Automatic discovery could not read any pages. Your browser or the website may restrict access. Open the existing sitemap and paste or import URLs below.",true);$("manual-path").hidden=false;return;}
+        if(!urls.length){announce("discovery-status","Automatic discovery could not read any pages. "+(failure||"The site may restrict access or exceed the discovery limit.")+" Open the existing sitemap and paste or import URLs below.",true);$("manual-path").hidden=false;return;}
         const approved=validate(urls.join("\n"),origin);if(!approved.urls.length){announce("discovery-status","No matching site URLs found. Verify your website's preferred domain.",true);$("manual-path").hidden=false;return;}
         try{const added=appendURLs(approved.urls);announce("discovery-status",note+" Added "+added+" URL"+(added===1?"":"s")+". Review the list and add missing pages."+(approved.errors.length?" URLs outside the website or malformed entries were omitted.":""));if(skipped)$("manual-path").hidden=false;}
         catch(err){announce("discovery-status",err.message,true);}

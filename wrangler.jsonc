@@ -2,7 +2,36 @@
   "name": "seyas-creatives",
   "compatibility_date": "2026-12-28",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/seo-discovery"
+    ]
   },
-  "previews": {}
+  "previews": {
+    "ratelimits": [
+      {
+        "name": "DISCOVERY_LIMITER",
+        "namespace_id": "762482",
+        "simple": {
+          "limit": 8,
+          "period": 60
+        }
+      }
+    ]
+  },
+  "main": "worker/seo-discovery.js",
+  "compatibility_flags": [
+    "global_fetch_strictly_public"
+  ],
+  "ratelimits": [
+    {
+      "name": "DISCOVERY_LIMITER",
+      "namespace_id": "762481",
+      "simple": {
+        "limit": 8,
+        "period": 60
+      }
+    }
+  ]
 }
