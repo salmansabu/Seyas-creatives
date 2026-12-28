@@ -70,7 +70,7 @@ if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()
         let urls=[],note="",skipped=0,failure="";
         try{
             const response=await fetch("/api/seo-discovery",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"sitemap",origin}),signal:active.signal});
-            const data=await response.json();
+            const data=await response.json().catch(()=>({error:"Discovery is temporarily unavailable. Try again."}));
             if(!response.ok)throw Error(data.error||"Discovery temporarily unavailable.");
             if(data.origin!==origin){
                 const host=value=>new URL(value).hostname.replace(/^www\./,"");
@@ -90,7 +90,7 @@ if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()
         clearTimeout(timer);controller=null;$("find").disabled=false;
         if(!urls.length){announce("discovery-status","Automatic discovery could not read any pages. "+(failure||"The site may restrict access or exceed the discovery limit.")+" Open the existing sitemap and paste or import URLs below.",true);$("manual-path").hidden=false;return;}
         const approved=validate(urls.join("\n"),origin);if(!approved.urls.length){announce("discovery-status","No matching site URLs found. Verify your website's preferred domain.",true);$("manual-path").hidden=false;return;}
-        try{const added=appendURLs(approved.urls);announce("discovery-status",note+" Added "+added+" URL"+(added===1?"":"s")+". Review the list and add missing pages."+(approved.errors.length?" URLs outside the website or malformed entries were omitted.":""));if(skipped)$("manual-path").hidden=false;}
+        try{const added=appendURLs(approved.urls);generate();announce("discovery-status",note+" Added "+added+" URL"+(added===1?"":"s")+". "+(valid?"Draft XML is ready. Review the page list before downloading.":"Review or correct the page list before generating XML.")+(approved.errors.length?" URLs outside the website or malformed entries were omitted.":""),!!(skipped||approved.errors.length));if(skipped)$("manual-path").hidden=false;}
         catch(err){announce("discovery-status",err.message,true);}
     });
     function importXML(raw){
