@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Free Meta Tag Generator | SEYAS Creatives</title>
+
+    <meta name="description" content="Generate SEO-friendly title tags, meta descriptions and social sharing tags for your website.">
+
+    <meta name="robots" content="noindex,follow">
+
+    <link rel="stylesheet" href="../tools.css">
+    <link rel="stylesheet" href="generator.css">
+    <script src="generator.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <a class="wordmark" href="/">SEYAS<span>.</span></a>
+    <nav>
+        <a href="../">Free Tools</a>
+        <a href="/contact">Start a project ↗</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero audit-hero">
+        <a class="breadcrumb" href="../">← Free Tools</a>
+        <h1>Make every page<br><em>discoverable.</em></h1>
+        <p>Generate SEO meta tags for your website, ready to copy into your HTML.</p>
+    </section>
+
+    <section class="form-card">
+
+        <h2>Meta Tag Generator</h2>
+
+        <form id="meta-form">
+
+            <label for="page-title">Page title</label>
+            <input id="page-title" type="text"
+                placeholder="Enter your page title" required>
+
+            <p class="help" id="title-count">0 characters</p>
+
+            <label for="description">Meta description</label>
+            <textarea id="description" rows="4"
+                placeholder="Describe your webpage" required></textarea>
+
+            <p class="help" id="description-count">0 characters</p>
+
+            <label for="website-url">Canonical URL (optional)</label>
+            <input id="website-url" type="url"
+                placeholder="https://example.com/page">
+
+            <label for="image-url">Social sharing image URL (optional)</label>
+            <input id="image-url" type="url"
+                placeholder="https://example.com/image.jpg">
+
+            <label for="robots">Search engine visibility</label>
+            <select id="robots">
+                <option value="index,follow">Index and follow</option>
+                <option value="noindex,follow">No index, follow</option>
+                <option value="noindex,nofollow">No index, no follow</option>
+            </select>
+
+            <button class="primary" type="submit">
+                Generate Meta Tags ↗
+            </button>
+
+        </form>
+
+        <p id="status" class="status" role="status"></p>
+
+    </section>
+
+    <section class="result-card" id="results" hidden>
+
+        <h2>Your generated meta tags</h2>
+
+        <label for="output">HTML code</label>
+        <textarea id="output" rows="12" readonly></textarea>
+
+        <div class="actions">
+            <button class="primary" id="copy">Copy HTML</button>
+            <button class="secondary" id="download">Download HTML</button>
+        </div>
+
+    </section>
+
+    <section class="callout">
+        <h2>Need help with your website SEO?</h2>
+        <a class="button" href="/contact">Talk to SEYAS ↗</a>
+    </section>
+
+</main>
+
+<footer>
+    <span>© SEYAS Creatives</span>
+    <a href="/">Back to website ↗</a>
+</footer>
+
+</body>
+</html>
