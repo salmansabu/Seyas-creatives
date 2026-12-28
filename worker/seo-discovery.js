@@ -94,7 +94,8 @@ export default{async fetch(request,env){
     if(!body||!["robots","sitemap"].includes(body.kind))throw new Problem("Choose robots or sitemap discovery.",400);
     const origin=originOf(body.origin);
     const ip=request.headers.get("CF-Connecting-IP");
-    if(!ip||!env.DISCOVERY_LIMITER)return reply({error:"Automatic discovery is temporarily unavailable."},503);
+    if(!env.DISCOVERY_LIMITER)return reply({error:"Discovery rate limiting is temporarily unavailable."},503);
+    if(!ip)return reply({error:"Discovery requires a valid Cloudflare visitor connection."},503);
     for(const key of ["visitor:"+ip,"target:"+hostKey(new URL(origin))]){
       const {success}=await env.DISCOVERY_LIMITER.limit({key});if(!success)return reply({error:"Too many discovery requests. Wait a minute and try again."},429);
     }

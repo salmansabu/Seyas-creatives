@@ -8,7 +8,18 @@
       "/api/seo-discovery"
     ]
   },
-  "previews": {},
+  "previews": {
+    "ratelimits": [
+      {
+        "name": "DISCOVERY_LIMITER",
+        "namespace_id": "762482",
+        "simple": {
+          "limit": 8,
+          "period": 60
+        }
+      }
+    ]
+  },
   "main": "worker/seo-discovery.js",
   "compatibility_flags": [
     "global_fetch_strictly_public"
