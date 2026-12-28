@@ -58,25 +58,44 @@ function draw(data,url,strategy){
   rows.push('','Single-page Lighthouse laboratory audit, not a ranking or whole-site assessment.','Google report: '+googleReport(url,strategy));
   report=rows.join('\n');$('full-report').href=googleReport(url,strategy);results.hidden=false;$('result-heading').focus();
 }
+const endpoint='https://seyas-seo-api.salmansabu-2021.workers.dev/api/public-seo-audit';
+const officialOrigin=['https://seyascreatives.com','https://www.seyascreatives.com'].includes(location.origin);
+let verificationToken='', widgetId=null, busy=false;
+const partial=data=>categories.some(([key])=>typeof data.lighthouseResult.categories[key]?.score!=='number'||!Number.isFinite(data.lighthouseResult.categories[key].score));
+window.initAuditTurnstile=()=>{
+  if(!officialOrigin) {
+    $('verification-note').textContent='Live verification is available on the official SEYAS website only.';
+    return;
+  }
+  widgetId=window.turnstile.render('#audit-verification',{
+    sitekey:'0x4AAAAAAHFiWmLjQ2sHqrKC',action:'seo_audit',size:'flexible',theme:'light',
+    callback:token=>{verificationToken=token;},
+    'expired-callback':()=>{verificationToken='';},
+    'error-callback':()=>{verificationToken='';if(!busy)$('verification-note').textContent='Verification could not load. Refresh the page or use the Google report.';}
+  });
+};
 form.addEventListener('submit',async e=>{
-  e.preventDefault();if(run.disabled)return;results.hidden=true;report='';status.classList.remove('error');$('fallback').hidden=true;
+  e.preventDefault();if(busy)return;results.hidden=true;report='';status.classList.remove('error');$('fallback').hidden=true;
   let url;
   try{url=publicUrl($('url').value)}catch(err){status.textContent=err instanceof TypeError?'Enter a valid public URL, like https://example.com.':err.message;status.classList.add('error');return}
   const strategy=$('strategy').value;
   $('fallback').href=googleReport(url,strategy);$('fallback').hidden=false;
-  run.disabled=true;status.textContent='Google is analyzing your website. This can take up to 90 seconds.';
-  const endpoint=new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed');
-  endpoint.searchParams.set('url',url);endpoint.searchParams.set('strategy',strategy);
-  for(const [key] of categories)endpoint.searchParams.append('category',key);
-  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),90000);
+  if(!officialOrigin){status.textContent='Live audits are available on the official SEYAS website. Use the Google report for this preview.';status.classList.add('error');return}
+  if(!verificationToken){status.textContent='Complete the security verification, then try again. If it does not load, open the Google report.';status.classList.add('error');return}
+  const token=verificationToken;verificationToken='';busy=true;run.disabled=true;
+  status.textContent='Google is analyzing your website. This may take up to 100 seconds.';
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),105000);
   try{
-    const response=await fetch(endpoint,{signal:controller.signal,cache:'no-store'});
-    if(!response.ok)throw Error(response.status===429?'Google’s free API quota is currently exceeded. Open the Google report or try later.':'Google returned an error ('+response.status+'). Open the Google report or try later.');
-    draw(await response.json(),url,strategy);status.textContent='Audit complete.';$('fallback').hidden=true;
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,strategy,turnstileToken:token}),signal:controller.signal,cache:'no-store'});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw Error(typeof data.error==='string'?data.error:'Audit service returned an error ('+response.status+'). Open the Google report or try later.');
+    draw(data,url,strategy);
+    if(partial(data)){status.textContent='Partial audit: Google did not return all scores. Try again or view the full Google report.';}
+    else{status.textContent='Audit complete.';$('fallback').hidden=true;}
   }catch(err){
     status.textContent=err.name==='AbortError'?'The audit timed out. Please try again or open the Google report.':err instanceof TypeError?'The audit service could not be reached. Open the Google report or try later.':err.message;
     status.classList.add('error');results.hidden=true;
-  }finally{clearTimeout(timer);run.disabled=false}
+  }finally{clearTimeout(timer);busy=false;run.disabled=false;if(widgetId!==null&&window.turnstile){try{window.turnstile.reset(widgetId)}catch{}}}
 });
 $('download').addEventListener('click',()=>{
   if(!report)return;const url=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));
