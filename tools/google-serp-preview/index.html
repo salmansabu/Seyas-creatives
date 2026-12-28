@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Free Google SERP Preview Tool | SEYAS Creatives</title>
+
+    <meta name="description" content="Preview your Google search results with the free SEYAS Google SERP Preview Tool. Optimise page titles, meta descriptions and URLs for desktop and mobile.">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://seyascreatives.com/tools/google-serp-preview/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Google SERP Preview Tool | SEYAS Creatives">
+    <meta property="og:description" content="See how your website could appear in Google search results before you publish.">
+    <meta property="og:url" content="https://seyascreatives.com/tools/google-serp-preview/">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Free Google SERP Preview Tool | SEYAS Creatives">
+    <meta name="twitter:description" content="Preview and optimise your Google search appearance for free.">
+
+    <link rel="stylesheet" href="./serp.css">
+    <script src="./serp.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="/" class="brand">SEYAS<span>.</span></a>
+
+    <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/contact">Contact</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">SEYAS FREE TOOLS / 03</span>
+
+        <h1>See how the world<br>
+            <em>finds you.</em>
+        </h1>
+
+        <p>
+            Preview your Google search appearance.
+            Refine your metadata before you publish.
+        </p>
+
+        <div class="hero-labels">
+            <span>100% Free</span>
+            <span>No Sign-up</span>
+            <span>Instant Preview</span>
+        </div>
+    </section>
+
+    <section class="tool-layout">
+
+        <div class="tool-panel">
+
+            <h2>Search result details</h2>
+
+            <form id="serp-form">
+
+                <label for="site-name">Website name</label>
+                <input
+                    type="text"
+                    id="site-name"
+                    placeholder="Seyas Creatives">
+
+                <label for="page-url">Page URL</label>
+                <input
+                    type="url"
+                    id="page-url"
+                    placeholder="https://example.com/page">
+
+                <label for="page-title">SEO title</label>
+                <input
+                    type="text"
+                    id="page-title"
+                    placeholder="Enter your page title">
+
+                <div class="field-stats">
+                    <span id="title-count">0 characters</span>
+                    <span id="title-pixels">0 px</span>
+                </div>
+
+                <progress id="title-progress"
+                    value="0" max="600"></progress>
+
+                <p id="title-status" class="field-status"
+                    aria-live="polite">
+                    Enter your SEO title.
+                </p>
+
+                <label for="meta-description">
+                    Meta description
+                </label>
+
+                <textarea
+                    id="meta-description"
+                    rows="5"
+                    placeholder="Describe your page in a clear and compelling way."></textarea>
+
+                <div class="field-stats">
+                    <span id="description-count">0 characters</span>
+                    <span id="description-pixels">0 px</span>
+                </div>
+
+                <progress id="description-progress"
+                    value="0" max="920"></progress>
+
+                <p id="description-status"
+                    class="field-status"
+                    aria-live="polite">
+                    Enter your meta description.
+                </p>
+
+                <div class="button-group">
+                    <button type="button" id="copy-btn"
+                        class="primary-button">
+                        Copy Details
+                    </button>
+
+                    <button type="reset" id="reset-btn"
+                        class="secondary-button">
+                        Reset
+                    </button>
+                </div>
+
+                <p id="feedback" role="status"></p>
+
+            </form>
+        </div>
+
+        <div class="preview-panel">
+
+            <div class="preview-header">
+                <h2>Live Google preview</h2>
+
+                <div class="device-switch"
+                    role="group"
+                    aria-label="Preview device">
+
+                    <button type="button"
+                        id="desktop-btn"
+                        class="device-btn active"
+                        aria-pressed="true">
+                        Desktop
+                    </button>
+
+                    <button type="button"
+                        id="mobile-btn"
+                        class="device-btn"
+                        aria-pressed="false">
+                        Mobile
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="preview-stage">
+
+                <div id="serp-preview" class="serp-result">
+
+                    <div class="result-header">
+
+                        <div class="favicon-placeholder"
+                            aria-hidden="true">G</div>
+
+                        <div class="result-identity">
+                            <div id="preview-site-name">
+                                Your website
+                            </div>
+
+                            <div id="preview-url">
+                                https://example.com
+                            </div>
+                        </div>
+
+                        <span class="result-menu"
+                            aria-hidden="true">⋮</span>
+
+                    </div>
+
+                    <div id="preview-title">
+                        Your page title appears here
+                    </div>
+
+                    <div id="preview-description">
+                        Your meta description will appear here.
+                        Start typing to see your search result
+                        update instantly.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="preview-disclaimer">
+                This is an estimated preview, not an actual Google
+                search result. Google may rewrite titles and
+                descriptions depending on the search query,
+                device and available space.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="seo-guide">
+
+        <span class="eyebrow">SEARCH SMARTER</span>
+
+        <h2>Make every impression count.</h2>
+
+        <div class="guide-grid">
+
+            <article>
+                <span>01</span>
+                <h3>Write a compelling title</h3>
+                <p>
+                    Include your primary keyword naturally.
+                    Aim for a clear, descriptive title that
+                    communicates the value of your page.
+                </p>
+            </article>
+
+            <article>
+                <span>02</span>
+                <h3>Improve your description</h3>
+                <p>
+                    Summarise your content accurately and give
+                    searchers a meaningful reason to visit.
+                    Around 150–160 characters is a useful
+                    starting point, not a strict limit.
+                </p>
+            </article>
+
+            <article>
+                <span>03</span>
+                <h3>Keep your URL readable</h3>
+                <p>
+                    Use descriptive, concise URLs that help
+                    visitors understand what your page is about.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="related-tools">
+
+        <h2>Explore more free SEO tools.</h2>
+
+        <a href="/tools/meta-tag-generator/">
+            Meta Tag Generator →
+        </a>
+
+        <a href="/tools/">
+            Explore all free tools →
+        </a>
+
+    </section>
+
+    <section class="faq-section">
+
+        <h2>Frequently asked questions</h2>
+
+        <details>
+            <summary>What is a Google SERP preview?</summary>
+            <p>
+                A SERP preview simulates how a webpage might
+                appear on a search engine results page,
+                including its title, URL and description.
+            </p>
+        </details>
+
+        <details>
+            <summary>Is this Google SERP Preview Tool free?</summary>
+            <p>
+                Yes. The SEYAS Google SERP Preview Tool is free
+                to use without registration.
+            </p>
+        </details>
+
+        <details>
+            <summary>Will Google display my exact metadata?</summary>
+            <p>
+                Not necessarily. Google may generate different
+                titles and descriptions based on the search
+                query and page content.
+            </p>
+        </details>
+
+        <details>
+            <summary>Does this tool improve Google rankings?</summary>
+            <p>
+                The tool helps you refine your search appearance.
+                It does not guarantee rankings or directly
+                change your website metadata.
+            </p>
+        </details>
+
+        <details>
+            <summary>Is my information stored?</summary>
+            <p>
+                The preview is designed to process your inputs
+                locally in your browser without submitting them
+                to an external preview service.
+            </p>
+        </details>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <a href="/" class="brand">SEYAS<span>.</span></a>
+    <p>You've built the business. Now let's build the brand.</p>
+    <a href="/tools/">Free SEO Tools</a>
+    <p>&copy; 2026 Seyas Creatives.</p>
+</footer>
+
+</body>
+</html>
