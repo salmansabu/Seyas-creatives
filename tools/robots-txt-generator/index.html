@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free Robots.txt Generator | SEYAS Creatives</title>
-<meta name="description" content="Create a robots.txt file for your website. Configure crawler groups, allow and disallow paths, add sitemap URLs, and download a ready-to-use text file.">
+<meta name="description" content="Check and understand your website’s robots.txt in simple language, or configure advanced crawl rules, sitemap URLs and download a new text file.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://seyascreatives.com/tools/robots-txt-generator/">
 <meta property="og:type" content="website">
@@ -16,12 +16,75 @@
 <meta name="twitter:description" content="Create crawler rules and download your robots.txt file for free.">
 <link rel="stylesheet" href="./robots.css">
 <script src="./robots.js" defer></script>
+<script src="./beginner.js" defer></script>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="/">SEYAS<span>.</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/tools/">Free Tools</a><a href="/contact">Contact</a></nav></header>
 <main class="container">
-<section class="hero"><h1>Robots.txt<br><em>generator.</em></h1><p>Give search engines clear crawling instructions. Build and download a robots.txt file for your website, right in your browser.</p></section>
-<section class="tool-layout" aria-label="Robots.txt generator">
+<section class="hero"><h1>Robots.txt<br><em>generator.</em></h1><p>Understand how search engines can crawl your website. Check your existing file without coding, or create custom rules when you need them.</p></section>
+
+<div class="mode-bar" role="group" aria-label="Generator mode">
+  <button type="button" id="beginner-mode" aria-pressed="true">Beginner — check my website</button>
+  <button type="button" id="advanced-mode" aria-pressed="false">Advanced — write rules</button>
+</div>
+<section id="beginner-panel" class="tool-layout" aria-label="Beginner robots.txt checker">
+  <div class="tool-panel beginner-form">
+    <h2>Check your website</h2>
+    <p class="hint">We explain your public crawl instructions in everyday language. No coding required.</p>
+    <form id="check-form" novalidate>
+      <label for="website">Website address</label>
+      <input id="website" type="text" inputmode="url" placeholder="example.com" required autocomplete="url">
+      <label for="platform">What do you use to build your website?</label>
+      <select id="platform">
+        <option value="unknown">I don't know</option><option value="shopify">Shopify</option><option value="wordpress">WordPress</option><option value="wix">Wix</option><option value="custom">Custom website / other</option>
+      </select>
+      <button class="primary-button" type="submit" id="check-site">Check my robots.txt ↗</button>
+      <p class="hint">We'll try to read the public robots.txt file directly from your website. Some websites don't permit other sites to read it automatically.</p>
+    </form>
+    <div id="manual-help" hidden>
+      <h3>Can't read it automatically?</h3>
+      <ol><li><a id="open-file" target="_blank" rel="noopener noreferrer">Open your robots.txt in a new tab ↗</a></li><li>Press Ctrl+A, then Ctrl+C (Command on Mac).</li><li>Paste the text below and click Explain my file.</li></ol>
+    </div>
+    <details id="paste-details">
+      <summary>Paste or upload your existing robots.txt</summary>
+      <label for="existing-file">Existing file contents</label>
+      <textarea id="existing-file" rows="6" spellcheck="false" placeholder="Paste the contents here"></textarea>
+      <label for="upload-file">Or choose the text file from your device</label>
+      <input id="upload-file" type="file" accept=".txt,text/plain">
+      <button type="button" id="explain-file" class="secondary-button">Explain my file</button>
+    </details>
+    <div class="platform-note"><h3>What to do next</h3><p id="platform-advice"></p><a id="platform-link" target="_blank" rel="noopener noreferrer" hidden>Platform instructions ↗</a></div>
+  </div>
+  <div class="preview-panel beginner-result">
+    <h2>Your crawl configuration</h2>
+    <p id="check-status" class="notice" role="status" aria-live="polite">Enter your website address to get started.</p>
+    <div id="assessment" hidden>
+      <div id="assessment-label" class="assessment-label"></div>
+      <p id="assessment-summary"></p>
+      <div class="assessment-stats"><div><strong id="groups-count">0</strong><span>Crawler groups</span></div><div><strong id="blocks-count">0</strong><span>Restricted paths</span></div><div><strong id="maps-count">0</strong><span>Sitemaps listed</span></div></div>
+      <h3>What your rules mean</h3>
+      <ul id="rule-explanation" class="rule-explanation"></ul>
+      <h3>Recommended next steps</h3>
+      <ul id="recommendations" class="rule-explanation"></ul>
+      <details><summary>View the original file</summary><pre id="original-file"></pre></details>
+    </div>
+    <div class="starter">
+      <h3>Creating a brand-new website?</h3>
+      <p class="hint">Only use a starter file if your host doesn't generate one for you and there is no existing file to preserve. It enables crawling; it is not a security setting.</p>
+      <label for="starter-map">Your known sitemap URL (optional)</label>
+      <input id="starter-map" type="text" inputmode="url" placeholder="https://example.com/sitemap.xml">
+      <button type="button" class="secondary-button" id="make-starter">Create starter file</button>
+      <div id="starter-result" hidden>
+        <label for="starter-output">New-site starter rules</label>
+        <textarea readonly id="starter-output" rows="5"></textarea>
+        <div class="button-group"><button type="button" class="primary-button" id="copy-starter">Copy starter</button><button type="button" class="secondary-button" id="download-starter">Download robots.txt</button></div>
+      </div>
+      <p id="starter-status" role="status" aria-live="polite" class="hint"></p>
+    </div>
+    <p class="hint">This is a basic configuration review, not a complete URL-by-URL crawler simulation or a guarantee of indexing.</p>
+  </div>
+</section>
+<section id="advanced-panel" class="tool-layout" aria-label="Advanced robots.txt generator" hidden>
 <div class="tool-panel">
 <h2>Configure crawler rules</h2>
 <form id="robots-form" novalidate>
@@ -56,7 +119,7 @@ Disallow:
 <details><summary>What is a robots.txt file?</summary><p>A public text file at a website's root containing instructions for compliant crawlers about the URLs they may request.</p></details>
 <details><summary>Can robots.txt prevent indexing or protect private content?</summary><p>No. A blocked URL may still appear in search results. Protect private content with authentication. For eligible public pages that should not appear in Google Search, use a noindex directive while allowing the crawler to read it.</p></details>
 <details><summary>What happens when I add a specific crawler group?</summary><p>Google uses the most specific matching user-agent group rather than combining it with the wildcard group. Repeat shared rules in that group as needed.</p></details>
-<details><summary>Does the tool upload my file?</summary><p>No. It produces text locally in your browser. You choose whether to copy or download it and publish it yourself.</p></details>
+<details><summary>Does the tool upload my file?</summary><p>No. The check requests the public file directly from your website when its browser permissions allow it; pasted or uploaded file contents are processed locally. You choose whether to publish any generated file.</p></details>
 <p class="hint">Reference: <a href="https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec">Google's robots.txt specification</a>.</p>
 </section>
 </main>
