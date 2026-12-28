@@ -11,10 +11,16 @@ function originOf(raw){
   return u.origin;
 }
 const hostKey=u=>u.hostname.replace(/^www\./,"");
+function sitemapRange(u){
+  if(!u.search)return true;
+  if(!/^\/(?:[a-z]{2,3}(?:-[a-z0-9]{2,8})*\/)?sitemap_(?:products|pages|collections|blogs)_\d{1,8}\.xml$/i.test(u.pathname))return false;
+  const pairs=[...u.searchParams];
+  return pairs.length===2&&u.searchParams.getAll("from").length===1&&u.searchParams.getAll("to").length===1&&pairs.every(([key,value])=>["from","to"].includes(key)&&/^\d{1,20}$/.test(value));
+}
 function permitted(raw,base,kind){
   const u=new URL(raw,base);
   originOf(u.origin);
-  if(u.username||u.password||u.hash||u.search||hostKey(u)!==hostKey(new URL(base)))throw new Problem("The website redirected outside the permitted domain or path.");
+  if(u.username||u.password||u.hash||(u.search&&(kind!=="xml"||!sitemapRange(u)))||hostKey(u)!==hostKey(new URL(base)))throw new Problem("The website redirected outside the permitted domain or path.");
   if(kind==="robots"&&u.pathname!=="/robots.txt"||kind==="home"&&u.pathname!=="/"||kind==="xml"&&!/\.xml(?:\.gz)?$/i.test(u.pathname))throw new Problem("The website redirected to an unsupported path.");
   return u;
 }
@@ -68,11 +74,12 @@ async function discover(origin,kind,signal){
   const raw=await limitedText(found.res,768*1024);
   const base=new URL(found.url).origin;
   if(xmlType(raw)==="urlset")return {origin:base,documents:[raw],source:"sitemap",skipped:0};
-  const docs=[];let skipped=0,count=0,total=raw.length;
+  const docs=[],seen=new Set();let skipped=0,count=0,total=raw.length;
   for(const match of raw.matchAll(/<loc\b[^>]*>([^<]*)<\/loc\s*>/gi)){
-    if(++count>4){skipped++;continue;}
+    if(++count>10){skipped++;continue;}
     try{
       const loc=permitted(decodeXML(match[1].trim()),base,"xml");
+      if(seen.has(loc.href)){skipped++;continue;}seen.add(loc.href);
       const child=await fetchPublic(loc.href,base,"xml",signal);
       if(child.missing)throw new Problem("Missing child sitemap.");
       const text=await limitedText(child.res,768*1024);
