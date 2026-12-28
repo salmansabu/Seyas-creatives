@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Schema Markup Generator (JSON-LD) | SEYAS Creatives</title>
+<meta name="description" content="Generate structured data for your website without coding. Create validly formatted JSON-LD for businesses, products, articles, FAQs, breadcrumbs, services and people.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://seyascreatives.com/tools/schema-markup-generator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Free Schema Markup Generator | SEYAS Creatives"><meta property="og:description" content="Create and copy JSON-LD structured data without coding."><meta property="og:url" content="https://seyascreatives.com/tools/schema-markup-generator/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Free Schema Markup Generator | SEYAS Creatives"><meta name="twitter:description" content="Generate structured data for your website without coding.">
+<link rel="stylesheet" href="schema.css"><script src="schema.js" defer></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/">SEYAS<span>.</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/tools/">Free Tools</a><a href="/contact">Contact</a></nav></header>
+<main class="container">
+<section class="hero"><h1>Make your website<br><em>easier to understand.</em></h1><p>Create structured data for search engines without writing code. Choose your content type, enter real information from your page and generate a ready-to-copy JSON-LD snippet.</p></section>
+<section class="tool-layout" aria-label="Schema Markup Generator">
+<div class="tool-panel"><h2>1. Choose your schema</h2>
+<label for="schema-type">What kind of page are you marking up?</label>
+<select id="schema-type"><option value="LocalBusiness">Local business</option><option value="Organization">Organization</option><option value="Product">Product</option><option value="FAQPage">FAQ page</option><option value="Article">Article / blog post</option><option value="BreadcrumbList">Breadcrumb navigation</option><option value="Service">Service</option><option value="Person">Person</option></select>
+<p id="type-help" class="notice"></p>
+<div class="form-heading"><h2>2. Enter the details</h2><button type="button" class="secondary-button small" id="example">Try example</button></div>
+<p class="hint" id="form-hint">Fields marked * are required by this generator. Use information that actually appears on the page.</p>
+<form id="schema-form" novalidate><div id="fields"></div><div id="repeating" hidden></div>
+<div class="button-group"><button class="primary-button" type="submit">Generate schema ↗</button><button type="button" id="reset" class="secondary-button">Reset</button></div>
+<p class="notice warn" id="form-error" role="alert" hidden></p>
+</form></div>
+<div class="preview-panel"><h2>3. Your schema markup</h2>
+<p id="validation-status" class="notice" role="status" aria-live="polite">Complete the form and generate your schema.</p>
+<div class="format-switch" role="group" aria-label="Output format"><button id="html-mode" type="button" aria-pressed="true">HTML snippet</button><button id="json-mode" type="button" aria-pressed="false">JSON-LD</button></div>
+<label for="output" class="output-label">Generated code</label><textarea id="output" rows="16" readonly spellcheck="false" placeholder="Your generated schema appears here."></textarea>
+<div class="button-group"><button type="button" class="primary-button" id="copy" disabled>Copy code</button><button type="button" class="secondary-button" id="download" disabled>Download code</button></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<div class="safe-note"><h3>Test before publishing</h3><p>Copy the HTML snippet and paste it into the Code tab of Google's Rich Results Test. Use the Schema.org validator to check general structured data. Not every schema type qualifies for a Google rich result.</p><div class="test-links"><a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener noreferrer">Google Rich Results Test ↗</a><a href="https://validator.schema.org/" target="_blank" rel="noopener noreferrer">Schema.org Validator ↗</a></div></div>
+</div></section>
+<section class="seo-guide"><h2>What to do with your schema.</h2><div class="guide-grid">
+<article><h3>Match your content</h3><p>Use the schema type that describes the actual page. Never add reviews, ratings, prices or other facts that aren't real or displayed to visitors.</p></article>
+<article><h3>Add the snippet</h3><p>Ask your developer to add the HTML snippet to the relevant page, or use a supported structured-data field in your CMS. Check for existing markup first to avoid conflicting duplicates.</p></article>
+<article><h3>Validate and monitor</h3><p>Use the validation tools, then check Search Console after publication. Structured data helps search engines understand content but does not guarantee rankings or rich results.</p></article></div></section>
+<section class="related-tools"><h2>Continue improving your website.</h2><a href="/tools/seo-audit/">SEO Audit Checker →</a><a href="/tools/meta-tag-generator/">Meta Tag Generator →</a><a href="/tools/google-serp-preview/">Google SERP Preview →</a><a href="/tools/robots-txt-generator/">Robots.txt Generator →</a><a href="/tools/xml-sitemap-generator/">XML Sitemap Generator →</a><a href="/tools/">Explore all free tools →</a></section>
+<section class="faq-section"><h2>Frequently asked questions</h2>
+<details><summary>What is schema markup?</summary><p>It is structured data that describes the content of a page in a machine-readable way. JSON-LD is a commonly used format for embedding that information.</p></details>
+<details><summary>Does this tool improve my rankings?</summary><p>It creates structured data from information you provide. Correct markup can help search engines understand your page, but does not guarantee higher rankings or enhanced results.</p></details>
+<details><summary>Can I use this with Shopify or WordPress?</summary><p>Many themes and SEO plugins already generate structured data. Check what is present before adding new markup, and avoid duplicate or contradictory product, organization or article information.</p></details>
+<details><summary>Is my information uploaded?</summary><p>The generator runs in your browser and does not send form details to a SEYAS backend. Only use public information you intend to publish. External validation tools have their own privacy practices.</p></details>
+<p class="hint"><a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data">Google's structured data guide</a> · <a href="https://schema.org/">Schema.org vocabulary</a></p>
+</section></main>
+<footer class="site-footer"><a class="brand" href="/">SEYAS<span>.</span></a><p>You've built the business. Now let's build the brand.</p><a href="/tools/">Free SEO Tools</a><p>© 2026 Seyas Creatives.</p></footer>
+<noscript><p class="container">Enable JavaScript to use this generator.</p></noscript>
+</body></html>
