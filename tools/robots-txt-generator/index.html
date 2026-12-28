@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="Create crawler rules and download your robots.txt file for free.">
 <link rel="stylesheet" href="./robots.css">
 <script src="./robots.js" defer></script>
-<script src="./beginner.js" defer></script>
+<script src="./beginner.js?v=2" defer></script>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="/">SEYAS<span>.</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/tools/">Free Tools</a><a href="/contact">Contact</a></nav></header>
@@ -119,7 +119,7 @@ Disallow:
 <details><summary>What is a robots.txt file?</summary><p>A public text file at a website's root containing instructions for compliant crawlers about the URLs they may request.</p></details>
 <details><summary>Can robots.txt prevent indexing or protect private content?</summary><p>No. A blocked URL may still appear in search results. Protect private content with authentication. For eligible public pages that should not appear in Google Search, use a noindex directive while allowing the crawler to read it.</p></details>
 <details><summary>What happens when I add a specific crawler group?</summary><p>Google uses the most specific matching user-agent group rather than combining it with the wildcard group. Repeat shared rules in that group as needed.</p></details>
-<details><summary>Does the tool upload my file?</summary><p>No. The check requests the public file directly from your website when its browser permissions allow it; pasted or uploaded file contents are processed locally. You choose whether to publish any generated file.</p></details>
+<details><summary>Does the tool upload my file?</summary><p>No. Automatic checks request the public robots.txt through our discovery service. Pasted or uploaded file contents are processed locally. You choose whether to publish any generated file.</p></details>
 <p class="hint">Reference: <a href="https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec">Google's robots.txt specification</a>.</p>
 </section>
 </main>
