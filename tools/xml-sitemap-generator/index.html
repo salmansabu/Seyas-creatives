@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free XML Sitemap Generator | SEYAS Creatives</title>
+<meta name="description" content="Create an XML sitemap for your website. Discover public page links where possible, import an existing sitemap, validate page URLs and download sitemap.xml for free.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://seyascreatives.com/tools/xml-sitemap-generator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Free XML Sitemap Generator | SEYAS Creatives"><meta property="og:description" content="Find and review your website pages, then generate a downloadable XML sitemap."><meta property="og:url" content="https://seyascreatives.com/tools/xml-sitemap-generator/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Free XML Sitemap Generator | SEYAS Creatives"><meta name="twitter:description" content="Create and download sitemap.xml without coding.">
+<link rel="stylesheet" href="sitemap.css"><script src="sitemap.js" defer></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/">SEYAS<span>.</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/tools/">Free Tools</a><a href="/contact">Contact</a></nav></header>
+<main class="container">
+<section class="hero"><h1>Help search engines<br><em>find your pages.</em></h1><p>Build a free XML sitemap without coding. Find or enter your website's important pages, review the list and download a sitemap that search engines can read.</p></section>
+<section class="tool-layout" aria-label="XML Sitemap Generator">
+<div class="tool-panel">
+<h2>1. Add your website</h2>
+<form id="website-form" novalidate>
+<label for="website">Website address</label><input id="website" type="text" inputmode="url" autocomplete="url" placeholder="example.com">
+<div class="button-group"><button class="primary-button" type="submit" id="find">Find my pages ↗</button></div>
+<p class="hint">We'll try your public sitemap first, then links on your homepage. This is a limited discovery scan, not a complete site crawl. Some websites block automatic reading.</p>
+</form>
+<p id="discovery-status" class="notice" role="status" aria-live="polite">Enter your website address or add your page URLs below.</p>
+<div id="manual-path" hidden><a id="open-sitemap" href="#" target="_blank" rel="noopener noreferrer">Open your existing sitemap ↗</a><p class="hint">Copy the page URLs or import the XML below if automatic discovery is unavailable.</p></div>
+<details id="import-details"><summary>Import an existing XML sitemap</summary>
+<p class="hint">Paste the original XML or choose a sitemap.xml file. This imports page URLs only; specialist metadata is not preserved.</p>
+<label for="xml-input">Existing XML</label><textarea id="xml-input" rows="5" spellcheck="false" placeholder="Paste XML here"></textarea>
+<label for="xml-upload">Or select an XML file</label><input id="xml-upload" type="file" accept=".xml,text/xml,application/xml">
+<button type="button" id="import" class="secondary-button">Import URLs</button>
+<p id="import-status" role="status" class="hint"></p>
+</details>
+<div class="page-list"><h2>2. Review your pages</h2><p class="hint">List the main pages you want on Google: home, services, products and blogs. Include only public, canonical pages you want indexed. Avoid private, checkout and duplicate pages.</p>
+<label for="urls">Page URLs (one per line)</label><textarea id="urls" rows="9" spellcheck="false" placeholder="https://example.com/&#10;https://example.com/services&#10;/contact"></textarea>
+<p class="hint">Full URLs or paths beginning with / are accepted. All URLs must belong to the same website. This tool supports up to 5,000 URLs per file.</p>
+<div class="button-group"><button type="button" class="primary-button" id="generate">Generate sitemap ↗</button><button type="button" class="secondary-button" id="reset">Reset</button></div>
+</div></div>
+<div class="preview-panel">
+<h2>3. Your XML sitemap</h2>
+<div class="stats"><div><strong id="url-count">0</strong><span>Unique URLs</span></div><div><strong id="removed-count">0</strong><span>Duplicates removed</span></div><div><strong id="error-count">0</strong><span>Invalid entries</span></div></div>
+<p id="validation-status" class="notice" role="status" aria-live="polite">Add and review your URLs to generate XML.</p>
+<ul hidden id="validation-errors" class="errors"></ul>
+<label for="output">Generated XML</label><textarea id="output" rows="12" readonly spellcheck="false" placeholder="Your sitemap XML appears here."></textarea>
+<div class="button-group"><button type="button" id="copy" class="primary-button" disabled>Copy XML</button><button type="button" id="download" class="secondary-button" disabled>Download sitemap.xml</button></div>
+<p id="feedback" role="status" class="hint" aria-live="polite"></p>
+<div class="safe-note"><h3>Before you publish</h3><p>Shopify, WordPress, Wix and other platforms may already manage your sitemap. Do not replace their automatically updated sitemap with this basic file. The generator checks URL format, not whether pages are live, canonical or indexable.</p></div>
+</div>
+</section>
+<section class="seo-guide"><h2>What to do with your sitemap.</h2><div class="guide-grid">
+<article><h3>Review the page list</h3><p>Keep the preferred URLs of useful, public pages. Remove duplicates, redirects, errors and pages you do not want indexed.</p></article>
+<article><h3>Publish the file</h3><p>For a self-managed site without an existing sitemap, download and publish <code>sitemap.xml</code> at your site's root. Confirm that the public URL opens.</p></article>
+<article><h3>Submit to Google</h3><p>In Google Search Console, select your website, open Sitemaps and submit the published URL. A sitemap helps discovery but does not guarantee indexing.</p></article>
+</div></section>
+<section class="related-tools"><h2>Continue improving your website.</h2><a href="/tools/robots-txt-generator/">Robots.txt Generator →</a><a href="/tools/seo-audit/">SEO Audit Checker →</a><a href="/tools/meta-tag-generator/">Meta Tag Generator →</a><a href="/tools/google-serp-preview/">Google SERP Preview →</a><a href="/tools/">Explore all free tools →</a></section>
+<section class="faq-section"><h2>Frequently asked questions</h2>
+<details><summary>What is an XML sitemap?</summary><p>A machine-readable list of website page URLs that helps search engines discover your content.</p></details>
+<details><summary>What if I already have a sitemap?</summary><p>Keep your platform's existing file if it is automatically maintained. You can import its page URLs for review without replacing the original.</p></details>
+<details><summary>Why can't the tool find every page?</summary><p>Browser permissions, sitemap indexes, dynamic content and discovery limits can prevent a complete list. Add missing canonical page URLs manually. This tool does not run a full website crawl.</p></details>
+<details><summary>Will Google index every URL?</summary><p>No. The sitemap assists discovery; Google decides which eligible URLs to crawl and index.</p></details>
+<details><summary>Are my URLs stored?</summary><p>The tool processes your inputs locally and makes direct requests only when you ask it to discover public pages. It does not publish or modify your website.</p></details>
+<p class="hint"><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap">Google's sitemap guide</a></p>
+</section></main>
+<footer class="site-footer"><a class="brand" href="/">SEYAS<span>.</span></a><p>You've built the business. Now let's build the brand.</p><a href="/tools/">Free SEO Tools</a><p>© 2026 Seyas Creatives.</p></footer>
+<noscript><p class="container">Enable JavaScript to use this generator.</p></noscript>
+</body></html>
