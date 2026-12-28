@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Robots.txt Generator | SEYAS Creatives</title>
+<meta name="description" content="Create a robots.txt file for your website. Configure crawler groups, allow and disallow paths, add sitemap URLs, and download a ready-to-use text file.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://seyascreatives.com/tools/robots-txt-generator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Robots.txt Generator | SEYAS Creatives">
+<meta property="og:description" content="Create crawler rules and download your robots.txt file for free.">
+<meta property="og:url" content="https://seyascreatives.com/tools/robots-txt-generator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Robots.txt Generator | SEYAS Creatives">
+<meta name="twitter:description" content="Create crawler rules and download your robots.txt file for free.">
+<link rel="stylesheet" href="./robots.css">
+<script src="./robots.js" defer></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/">SEYAS<span>.</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/tools/">Free Tools</a><a href="/contact">Contact</a></nav></header>
+<main class="container">
+<section class="hero"><h1>Robots.txt<br><em>generator.</em></h1><p>Give search engines clear crawling instructions. Build and download a robots.txt file for your website, right in your browser.</p></section>
+<section class="tool-layout" aria-label="Robots.txt generator">
+<div class="tool-panel">
+<h2>Configure crawler rules</h2>
+<form id="robots-form" novalidate>
+<p class="hint">Start with all crawlers, then add separate groups for individual bots if needed.</p>
+<div id="groups"></div>
+<button type="button" class="secondary-button" id="add-group">+ Add crawler group</button>
+<label for="sitemaps">Sitemap URLs (optional)</label>
+<textarea id="sitemaps" rows="3" placeholder="https://example.com/sitemap.xml"></textarea>
+<p class="hint">Use complete HTTP or HTTPS URLs, one per line.</p>
+<div class="button-group"><button type="submit" class="primary-button">Generate robots.txt ↗</button><button type="button" class="secondary-button" id="reset">Reset</button></div>
+</form>
+</div>
+<div class="preview-panel">
+<div class="preview-heading"><h2>Your robots.txt</h2><span id="rule-count" class="hint"></span></div>
+<label for="output" class="hint">Generated text</label>
+<textarea id="output" rows="12" spellcheck="false" readonly aria-describedby="notice">User-agent: *
+Disallow:
+</textarea>
+<p id="notice" class="notice" role="status" aria-live="polite">All crawlers may access the site by default.</p>
+<div class="button-group"><button type="button" id="copy" class="primary-button">Copy code</button><button type="button" id="download" class="secondary-button">Download robots.txt</button></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<p class="hint">Review before replacing any existing robots.txt file. This tool does not publish or change your website.</p>
+</div>
+</section>
+<section class="seo-guide"><h2>How to use your robots.txt file.</h2><div class="guide-grid">
+<article><h3>Set your crawl rules</h3><p>Use <code>Disallow</code> for paths that compliant crawlers should not request and <code>Allow</code> for exceptions. Leave both empty to permit crawling.</p></article>
+<article><h3>Publish at the root</h3><p>Download the plain-text file and place it at your site's root, such as <code>https://example.com/robots.txt</code>. Each host needs its own file.</p></article>
+<article><h3>Review before going live</h3><p>A rule for <code>/</code> can restrict an entire site. Robots.txt is not access control and cannot guarantee that a URL stays out of search results.</p></article>
+</div></section>
+<section class="related-tools"><h2>Explore more free SEO tools.</h2><a href="/tools/seo-audit/">SEO Audit Checker →</a><a href="/tools/meta-tag-generator/">Meta Tag Generator →</a><a href="/tools/google-serp-preview/">Google SERP Preview →</a><a href="/tools/">Explore all free tools →</a></section>
+<section class="faq-section"><h2>Frequently asked questions</h2>
+<details><summary>What is a robots.txt file?</summary><p>A public text file at a website's root containing instructions for compliant crawlers about the URLs they may request.</p></details>
+<details><summary>Can robots.txt prevent indexing or protect private content?</summary><p>No. A blocked URL may still appear in search results. Protect private content with authentication. For eligible public pages that should not appear in Google Search, use a noindex directive while allowing the crawler to read it.</p></details>
+<details><summary>What happens when I add a specific crawler group?</summary><p>Google uses the most specific matching user-agent group rather than combining it with the wildcard group. Repeat shared rules in that group as needed.</p></details>
+<details><summary>Does the tool upload my file?</summary><p>No. It produces text locally in your browser. You choose whether to copy or download it and publish it yourself.</p></details>
+<p class="hint">Reference: <a href="https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec">Google's robots.txt specification</a>.</p>
+</section>
+</main>
+<footer class="site-footer"><a class="brand" href="/">SEYAS<span>.</span></a><p>You've built the business. Now let's build the brand.</p><a href="/tools/">Free SEO Tools</a><p>© SEYAS Creatives.</p></footer>
+<template id="group-template"><fieldset class="crawler-group"><legend>Crawler group</legend><div class="group-top"><label> User-agent<input class="agent" type="text" list="bots" required maxlength="100" placeholder="*"></label><button type="button" class="remove secondary-button">Remove</button></div><label>Disallow paths<textarea class="blocked" rows="3" placeholder="/example-directory/"></textarea></label><label>Allow paths (optional)<textarea class="allowed" rows="2" placeholder="/example-directory/public/"></textarea></label><p class="hint">One path per line, beginning with / (supports * and $). Leave paths blank to allow crawling.</p></fieldset></template>
+<datalist id="bots"><option value="*">All crawlers</option><option value="Googlebot"></option><option value="Bingbot"></option><option value="Googlebot-Image"></option><option value="DuckDuckBot"></option></datalist>
+<noscript><p class="container">Enable JavaScript to generate and download crawler rules.</p></noscript>
+</body></html>
