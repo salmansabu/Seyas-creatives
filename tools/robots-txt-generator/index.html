@@ -17,9 +17,9 @@
 <link rel="stylesheet" href="./robots.css">
 <script src="./robots.js" defer></script>
 <script src="./beginner.js?v=2" defer></script>
-</head>
+<link rel="icon" type="image/png" href="/seyas-icon.png"><link rel="stylesheet" href="/logo.css"></head>
 <body>
-<header class="site-header"><a class="brand" href="/">SEYAS<span>.</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/tools/">Free Tools</a><a href="/contact">Contact</a></nav></header>
+<header class="site-header"><a class="brand seyas-official-logo" href="/" aria-label="SEYAS home"><img src="/seyas-logo.webp" width="780" height="222" alt="SEYAS" decoding="async"></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/tools/">Free Tools</a><a href="/contact">Contact</a></nav></header>
 <main class="container">
 <section class="hero"><h1>Robots.txt<br><em>generator.</em></h1><p>Understand how search engines can crawl your website. Check your existing file without coding, or create custom rules when you need them.</p></section>
 
@@ -123,7 +123,7 @@ Disallow:
 <p class="hint">Reference: <a href="https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec">Google's robots.txt specification</a>.</p>
 </section>
 </main>
-<footer class="site-footer"><a class="brand" href="/">SEYAS<span>.</span></a><p>You've built the business. Now let's build the brand.</p><a href="/tools/">Free SEO Tools</a><p>© SEYAS Creatives.</p></footer>
+<footer class="site-footer"><a class="brand seyas-official-logo" href="/" aria-label="SEYAS home"><img src="/seyas-logo.webp" width="780" height="222" alt="SEYAS" decoding="async"></a><p>You've built the business. Now let's build the brand.</p><a href="/tools/">Free SEO Tools</a><p>© SEYAS Creatives.</p></footer>
 <template id="group-template"><fieldset class="crawler-group"><legend>Crawler group</legend><div class="group-top"><label> User-agent<input class="agent" type="text" list="bots" required maxlength="100" placeholder="*"></label><button type="button" class="remove secondary-button">Remove</button></div><label>Disallow paths<textarea class="blocked" rows="3" placeholder="/example-directory/"></textarea></label><label>Allow paths (optional)<textarea class="allowed" rows="2" placeholder="/example-directory/public/"></textarea></label><p class="hint">One path per line, beginning with / (supports * and $). Leave paths blank to allow crawling.</p></fieldset></template>
 <datalist id="bots"><option value="*">All crawlers</option><option value="Googlebot"></option><option value="Bingbot"></option><option value="Googlebot-Image"></option><option value="DuckDuckBot"></option></datalist>
 <noscript><p class="container">Enable JavaScript to generate and download crawler rules.</p></noscript>

@@ -1,0 +1,24 @@
+/* Official SEYAS winged wordmark. */
+html body header:has(.seyas-official-logo){background:#000!important;color:#fff}
+html body header:has(.seyas-official-logo) nav a{color:#fff}
+html body header:has(.seyas-official-logo) nav a.solid{color:#080808}
+html body header:has(.seyas-official-logo) .seyas-official-logo{flex:0 0 auto}
+html body .seyas-official-logo{display:inline-flex;align-items:center;justify-content:flex-start;line-height:1;text-decoration:none;letter-spacing:normal}
+html body .seyas-official-logo::before,html body .seyas-official-logo::after{content:none!important;display:none!important}
+html body .seyas-official-logo img{display:block;width:clamp(116px,13vw,178px);height:auto;max-width:100%;object-fit:contain}
+html body footer:has(.seyas-official-logo){background:#000!important;color:#fff}
+html body footer:has(.seyas-official-logo) .seyas-official-logo img{width:clamp(140px,18vw,220px)}
+html body .seyas-official-logo:focus-visible{outline:2px solid #ff875b;outline-offset:6px}
+@media(max-width:760px){
+ html body header:has(.seyas-official-logo) .seyas-official-logo img{width:126px}
+ html body .site-header:has(.seyas-official-logo) nav{gap:12px}
+ html body footer:has(.seyas-official-logo) .seyas-official-logo img{width:146px}
+}
+@media(max-width:360px){
+ html body header:has(.seyas-official-logo) .seyas-official-logo img{width:108px}
+ html body header.site-header:has(.seyas-official-logo){flex-wrap:wrap}
+}
+html body footer .seyas-footer-brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+html body footer .seyas-footer-brand .seyas-official-logo img{width:126px}
+html body header:has(.seyas-official-logo) nav a[aria-current=page]:not(.pill),
+html body header:has(.seyas-official-logo) nav a:hover:not(.pill){color:#ff875b}
