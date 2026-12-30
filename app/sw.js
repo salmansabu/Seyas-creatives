@@ -1,4 +1,4 @@
-const CACHE='seyas-client-v4';
+const CACHE='seyas-client-v5';
 const FILES=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./assets/logo.webp','./assets/icon-192.png','./assets/icon-512.png','./assets/hero.webp','./assets/p0.webp','./assets/p1.webp','./assets/p2.webp','./assets/p3.webp','./assets/dm-sans.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('seyas-client-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

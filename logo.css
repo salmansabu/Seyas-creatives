@@ -22,3 +22,35 @@ html body footer .seyas-footer-brand{display:flex;align-items:center;gap:16px;fl
 html body footer .seyas-footer-brand .seyas-official-logo img{width:126px}
 html body header:has(.seyas-official-logo) nav a[aria-current=page]:not(.pill),
 html body header:has(.seyas-official-logo) nav a:hover:not(.pill){color:#ff875b}
+
+/* Unified SEYAS dark theme. Keep project artwork and interactive canvases intact. */
+html:has(body[data-look]){background:#000;color-scheme:dark}
+html body[data-look]{background:#000;color:#fff;--ink:#090909;--fog:#d0d0d0;--hair:#363636}
+html body[data-look] :is(main,section,aside,footer,header),
+html body[data-look] :is(section:nth-of-type(even),section.more,#projects.brandstrip,#skills,.lab,.briefs,.deal,#organic.deal,#how-we-work,#seyas-app,#reviews,#page-services #field-notes,#page-services #organic+section){background-color:#000;color:#fff;border-color:#363636}
+html body[data-look] :is(main,section:not(#cin),aside){background-image:none}
+html body[data-look] :is(main,section,aside,footer) :is(h1,h2,h3,h4){color:#fff}
+html body[data-look] :is(main,section,footer) :is(p,.lead){color:#d0d0d0}
+html body[data-look] :is(section,footer) small{color:#bcbcbc}
+html body[data-look] :is(h1,h2,h3) i{color:#ff875b}
+html body[data-look] :is(.brief,form){background:#141414;color:#fff}
+html body[data-look] :is(.line,details){border-color:#363636}
+html body[data-look] :is(.line:hover,summary:hover){color:#ff875b}
+html body[data-look] #organic.deal :is(h2,strong){color:#fff}
+html body[data-look] #organic.deal small{color:#ff875b}
+html body[data-look] .deal a:focus-visible{outline-color:#ff875b}
+html body[data-look] ::selection{background:#ff875b;color:#080808}
+
+/* Dark tool workspace; real search previews and diagnostic status colours stay authentic. */
+html body:not([data-look]){--paper:#000;--background:#000;--surface:#141414;--sand:#141414;--muted:#bcbcbc;--line:#414141;--border:#414141;--rust:#ff875b;--accent:#ff875b;--success:#7edba5;--warning:#f1c17b;--danger:#ff9690;background:#000;color:#fff;color-scheme:dark}
+html body:not([data-look]) :is(.tool,.form-card,.result-card){background:#141414;color:#fff}
+html body:not([data-look]) :is(.primary-button,.button,button.primary){background:#ff875b;border-color:#ff875b;color:#111}
+html body:not([data-look]) :is(.secondary-button,.secondary,button.secondary){color:#fff;border-color:#777}
+html body:not([data-look]) :is(input,select,textarea):not(#output){background:#080808;color:#fff;border-color:#666}
+html body:not([data-look]) :is(.mode-bar,.format-switch,.device-switch,.notice:not(.warn):not(.error):not(.success),.safe-note,.platform-note){background:#242424;color:#ddd}
+html body:not([data-look]) :is(.mode-bar button,.device-btn,.format-switch button,.safe-note h3){color:#ddd}
+html body:not([data-look]) :is(.mode-bar button[aria-pressed=true],.device-btn.active,.format-switch button[aria-pressed=true]){background:#ff875b;color:#111}
+html body:not([data-look]) :is(.notice.error,.notice.warn,#manual-help,#manual-path){background:#34231e;color:#ffd1bd}
+html body:not([data-look]) :is(#manual-help a,#manual-path a,.platform-note a,.finding span){color:#ffab8b}
+html body:not([data-look]) .error{color:#ff9690}
+html body:not([data-look]) .score strong{color:var(--score-color,#fff)}

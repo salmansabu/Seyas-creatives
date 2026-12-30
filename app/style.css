@@ -2,3 +2,20 @@
 @media(max-width:850px){.shell{display:block}header{height:68px;padding:0 20px}aside{position:fixed;z-index:4;bottom:0;left:0;width:100%;background:#f5f1e9;padding:5px 8px calc(5px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line);box-shadow:0 -5px 25px #17171410}aside>.caption,.aside-bottom{display:none}.nav{flex-direction:row;justify-content:space-between;gap:2px}.nav a{flex:1;flex-direction:column;gap:3px;padding:7px 2px;font-size:11px}.nav a span{font-size:21px}.nav a[aria-current="page"]{background:#e5dbcc;color:var(--ink)}main{padding:18px 20px 36px}footer{padding:14px 20px 100px}.hero{min-height:300px}.hero-copy{padding:28px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#notice{bottom:90px}}
 @media(max-width:480px){main{padding:15px 14px 28px}.hero{display:flex;flex-direction:column;position:relative;min-height:365px}.hero-copy{padding:27px 24px;align-self:stretch}.hero-art{order:-1;min-height:122px;background-position:50% 47%}.hero-art:after{background:linear-gradient(0deg,#171714,transparent 70%)}.hero .caption{font-size:9px}.hero h1{font-size:54px;margin-top:15px}.hero p{margin-bottom:19px}.hero .primary{padding:12px 17px}.section-head{margin-top:26px}.quick{padding:15px}.work-grid{gap:10px}.work div{padding:10px;display:block}.work small{display:block}.service-grid{grid-template-columns:1fr}.form{padding:18px}.pagehead{padding-top:9px}.section-head h2{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Match the public SEYAS site. */
+:root{color-scheme:dark;--paper:#000;--ink:#fff;--sand:#141414;--muted:#bcbcbc;--line:#3b3b3b;--accent:#ff875b}
+html,body,header,aside,footer{background:#000;color:#fff}
+.hero{background:#101010}
+.hero-art:after{background:linear-gradient(90deg,#101010,transparent 40%)}
+.hero .caption,.hero h1 i,.quick span,.service .arrow{color:var(--accent)}
+.hero p{color:#ddd}
+.quick,.service,.brief-card,.work,.form{background:#141414;color:#fff}
+.form input,.form select,.form textarea{background:#080808;color:#fff;border-color:#555}
+.primary,.hero .primary,.actions a:first-child{background:var(--accent);color:#111}
+.secondary,.actions a,.actions button{color:#fff}
+.nav a[aria-current="page"]{background:#252525;color:var(--accent)}
+#notice{background:#242424;color:#fff}
+.skip:focus{background:#141414;color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--accent)}
+@media(max-width:480px){.hero-art:after{background:linear-gradient(0deg,#101010,transparent 70%)}}
