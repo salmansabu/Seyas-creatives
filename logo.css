@@ -54,3 +54,92 @@ html body:not([data-look]) :is(.notice.error,.notice.warn,#manual-help,#manual-p
 html body:not([data-look]) :is(#manual-help a,#manual-path a,.platform-note a,.finding span){color:#ffab8b}
 html body:not([data-look]) .error{color:#ff9690}
 html body:not([data-look]) .score strong{color:var(--score-color,#fff)}
+
+/* Compact editorial rhythm: shared across marketing, portfolio and service pages. */
+html body[data-look]{--section-space:clamp(32px,3.8vw,56px);--content-gap:clamp(18px,3vw,44px)}
+html body[data-look] [data-page]>section{padding-block:var(--section-space)}
+html body[data-look] [data-page]>section :is(h1,h2):not(.subheading){margin-block:14px 22px;line-height:1.03}
+html body[data-look] [data-page]>section h1{font-size:clamp(38px,5.1vw,76px)}
+html body[data-look] [data-page]>section h2:not(.subheading),
+html body[data-look] #page-home section h2{font-size:clamp(32px,4.2vw,60px)}
+html body[data-look] [data-page]>section h2.subheading{font-size:clamp(23px,2.2vw,32px);margin:8px 0 12px;line-height:1.17}
+html body[data-look] [data-page]>section p{margin-block:12px 16px}
+html body[data-look] [data-page]>section :is(.pair,.service){gap:var(--content-gap)}
+html body[data-look] section.service{gap:var(--content-gap)}
+html body[data-look] .brief{padding:clamp(20px,2.6vw,34px)}
+html body[data-look] .brief .lead{font-size:clamp(20px,1.9vw,29px)}
+html body[data-look] .line{font-size:clamp(21px,2.25vw,32px);padding-block:15px;gap:12px;line-height:1.2;min-height:52px}
+html body[data-look] :is(#skills,#page-services>section:first-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,68px);align-items:start}
+html body[data-look] :is(#skills,#page-services>section:first-child)>:not(.line){grid-column:1/-1}
+html body[data-look] :is(#skills,#page-services>section:first-child)>.line:last-child:nth-last-child(1){grid-column:1/-1}
+html body[data-look] :is(#skills,#page-services>section:first-child) .line span{flex:none}
+html body[data-look] #projects.brandstrip{padding-block:var(--section-space)}
+html body[data-look] #projects .brandtop{margin-bottom:24px}
+html body[data-look] #page-home #projects.brandstrip h2,html body[data-look] #portfolio #projects.brandstrip h1{font-size:clamp(32px,4.4vw,64px);margin:0}
+html body[data-look] .brandmove>div>div{height:clamp(84px,8vw,112px)}
+html body[data-look] .wall{gap:clamp(24px,3vw,44px) clamp(16px,2vw,28px)}
+html body[data-look] .sort{margin-bottom:20px}
+html body[data-look] .tile>div{margin-bottom:12px}
+html body[data-look] .tile strong{font-size:clamp(23px,2.6vw,37px)}
+html body[data-look] .tile p{margin:8px 0 0}
+html body[data-look] #reviews .score{margin-bottom:20px}
+html body[data-look] #reviews .review-list{margin-bottom:12px}
+html body[data-look] #reviews figure{gap:14px;padding:20px}
+html body[data-look] #reviews blockquote{margin:0 0 8px}
+html body[data-look] #reviews .readgoogle{margin-top:12px}
+html body[data-look] [data-page]>section.more{padding-block:var(--section-space)}
+html body[data-look] .more summary{font-size:clamp(21px,2.15vw,32px);padding:16px 0;min-height:54px;gap:14px;line-height:1.22}
+html body[data-look] .more details>div{padding-bottom:12px}
+html body[data-look] .more details>div p{margin-block:4px 12px}
+html body[data-look] .more details>div .pill{margin-bottom:6px}
+html body[data-look] [data-page]>section.briefs{padding-block:var(--section-space);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--content-gap)}
+html body[data-look] section.briefs>small,html body[data-look] section.briefs>h2{grid-column:1/-1}
+html body[data-look] section.briefs>article,html body[data-look] #page-app-development .app-development-uses>article{min-height:0;height:auto;aspect-ratio:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:18px 0 12px;gap:10px}
+html body[data-look] section.briefs>article>div{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:8px}
+html body[data-look] section.briefs>article h3{font-size:clamp(23px,2.2vw,32px)}
+html body[data-look] section.briefs>article p{margin:0;font-size:clamp(16px,1.25vw,18px)}
+html body[data-look] section.briefs>article a{margin-top:auto;padding-block:8px}
+html body[data-look] [data-page]>section.deal{padding-block:var(--section-space);gap:var(--content-gap);align-items:start}
+html body[data-look] .deal strong{font-size:clamp(22px,2vw,30px)}
+html body[data-look] .deal a{margin:6px 0;padding:13px 20px}
+html body[data-look] [data-page]>section.deal .fine{margin-bottom:0}
+html body[data-look] #page-home #seyas-app{padding-block:var(--section-space);gap:var(--content-gap)}
+html body[data-look] #page-home #seyas-app h2{font-size:clamp(32px,4.2vw,60px);max-width:17ch}
+html body[data-look] #page-home #seyas-app p{margin-bottom:16px}
+html body[data-look] #how-we-work h3{font-size:clamp(22px,2.2vw,32px);margin:20px 0 8px;line-height:1.2}
+html body[data-look] #how-we-work p{margin:0 0 16px}
+html body[data-look] #contact{padding-block:var(--section-space) 16px}
+html body[data-look] #contact .closing{align-items:start;gap:var(--content-gap)}
+html body[data-look] #contact .closing h2{font-size:clamp(32px,4.1vw,58px);margin:12px 0 20px}
+html body[data-look] #contact .reach{font-size:clamp(15px,1.3vw,20px)}
+html body[data-look] #contact .reach a{padding-bottom:10px}
+html body[data-look] #contact .signature{margin:24px 0 16px}
+html body[data-look] #contact .choices a{padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
+html body[data-look] [data-page]>section[id]{scroll-margin-top:24px}
+@media(max-width:800px){
+ html body[data-look]{--section-space:30px;--content-gap:20px}
+ html body[data-look] :is(#skills,#page-services>section:first-child),html body[data-look] [data-page]>section.briefs{grid-template-columns:1fr}
+ html body[data-look] :is(#skills,#page-services>section:first-child)>.line{grid-column:1}
+ html body[data-look] [data-page]>section h1{font-size:clamp(36px,9vw,52px)}
+ html body[data-look] #page-home section h2,html body[data-look] [data-page]>section h2:not(.subheading){font-size:clamp(31px,8vw,44px)}
+ html body[data-look] .line,html body[data-look] #skills .line{font-size:clamp(19px,5.2vw,24px);padding-block:12px}
+ html body[data-look] .more summary{font-size:21px;padding:14px 0}
+ html body[data-look] .tile em{font-size:12px}
+ html body[data-look] #contact .closing{gap:24px}
+ html body[data-look] #contact .base{flex-wrap:wrap;gap:6px}
+}
+html body:not([data-look]) main>.hero{padding-block:clamp(30px,3.8vw,56px) 24px}
+html body:not([data-look]) main>.hero h1{font-size:clamp(36px,4.7vw,68px);margin-block:12px 16px}
+html body:not([data-look]) main>.tool-grid{padding-block:24px 32px;gap:16px}
+html body:not([data-look]) :is(.tool-body,.next,.form-card,.result-card,.tool-panel,.preview-panel){padding:clamp(18px,2.7vw,32px)}
+html body:not([data-look]) main>.related-tools{padding:clamp(22px,3vw,40px);margin-bottom:30px}
+html body:not([data-look]) main>.faq-section{padding-bottom:32px}
+html body:not([data-look]) .site-footer{padding-block:30px}
+/* Match the legacy ID-specific home selectors, which otherwise restore large spacing. */
+html body[data-look] #page-home #skills{padding-block:var(--section-space)}
+html body[data-look] #page-home #skills .line{font-size:clamp(21px,2.25vw,32px);padding-block:15px;letter-spacing:-.035em}
+html body[data-look] #page-services #field-notes,
+html body[data-look] #page-services #organic,
+html body[data-look] #page-services #organic+section,
+html body[data-look] #page-app-development .app-development-uses{padding-block:var(--section-space)}
+@media(max-width:800px){html body[data-look] #page-home #skills .line{font-size:clamp(19px,5.2vw,24px);padding-block:12px}}
